@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IronLog – Calm health: palette and font variants</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Onest:wght@400;600;800&family=Geist:wght@400;600;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#d9d9d6;font-family:system-ui,sans-serif;color:#1c1c1a}
+  header{max-width:1240px;margin:0 auto;padding:32px 24px 0}
+  h1{font-size:28px;margin:0 0 6px}
+  header p{margin:0;color:#55544f;max-width:760px;line-height:1.5}
+  section{max-width:1240px;margin:0 auto;padding:28px 24px 16px;border-bottom:1px solid #c4c3be}
+  section h2{font-size:22px;margin:0 0 4px}
+  .why{color:#55544f;line-height:1.5;margin:0 0 10px;max-width:820px}
+  .sw{display:flex;gap:6px;margin:0 0 16px}
+  .sw i{width:34px;height:34px;border-radius:10px;border:1px solid rgba(0,0,0,.12)}
+  .pair{display:flex;gap:28px;flex-wrap:wrap}
+  .phone{width:300px;height:640px;border-radius:44px;border:9px solid #111;overflow:hidden;position:relative;font-family:var(--font);background:var(--bg);color:var(--ink)}
+  .lbl{font-size:13px;color:#55544f;margin-top:8px;text-align:center}
+  .num{font-variant-numeric:tabular-nums}
+  .card{background:var(--card);border-radius:24px}
+  .mute{color:var(--mute)}
+  .cell{text-align:center;padding:8px;border-radius:14px;background:var(--field)}
+  .cell.on{background:var(--accentSoft)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Calm health: palette and font options</h1>
+  <p>The same layout as option B with five different colour palettes and typefaces. Each one shows the home screen and the workout screen. Pick one, or mix them (for example, palette 2 with the font from 4).</p>
+</header>
+<div id="out"></div>
+
+<script>
+const variants = [
+  {name:'1. Sage and ink', font:"'Instrument Sans'", fontName:'Instrument Sans',
+   why:'Muted sage greens with near-black ink. Calm and grown-up, like a good notebook. Green also doubles as "done".',
+   bg:'#F1F3EE', card:'#FFFFFF', ink:'#18201B', mute:'#7C867F', field:'#EEF1EC', accent:'#2F6B4F', accentSoft:'#DCEADF', second:'#C9A66B', done:'#2F6B4F', dark:'#18201B', darkText:'#F1F3EE', ring:'#E3E7E1'},
+  {name:'2. Cobalt and peach', font:"'Onest'", fontName:'Onest',
+   why:'A confident cobalt blue paired with a soft peach. Crisp and energetic without being loud. The rounded, geometric Onest keeps the numbers friendly.',
+   bg:'#F3F4F9', card:'#FFFFFF', ink:'#141A33', mute:'#7D8299', field:'#EEF0F7', accent:'#3352E0', accentSoft:'#DFE5FC', second:'#F4A98A', done:'#3352E0', dark:'#141A33', darkText:'#F3F4F9', ring:'#E4E7F2'},
+  {name:'3. Night mode: graphite and lime', font:"'Geist'", fontName:'Geist',
+   why:'The same calm layout in the dark, for basement gyms and late sessions. Graphite cards, a soft lime for actions and a mint for progress.',
+   bg:'#0F1113', card:'#1A1D21', ink:'#EEF0EC', mute:'#8A9096', field:'#24282D', accent:'#C8F169', accentSoft:'#2E3A1F', second:'#7FD8C4', done:'#C8F169', dark:'#C8F169', darkText:'#0F1113', ring:'#2A2E33'},
+  {name:'4. Plum and apricot', font:"'Bricolage Grotesque'", fontName:'Bricolage Grotesque',
+   why:'A deep plum with warm apricot. Feels premium and a little bit editorial. Bricolage Grotesque gives headings real character.',
+   bg:'#F7F2EF', card:'#FFFFFF', ink:'#2A1527', mute:'#8D7C86', field:'#F4ECE8', accent:'#6E2C63', accentSoft:'#F1E0EC', second:'#F0A458', done:'#6E2C63', dark:'#2A1527', darkText:'#F7F2EF', ring:'#EEE4E0'},
+  {name:'5. Ocean (shifts with the time of day)', font:"'Figtree'", fontName:'Figtree',
+   why:'Teal and sunrise orange, inspired by Tide Guide. In the evening the background warms up; in the morning it cools down. Figtree is clean and very readable at a distance.',
+   bg:'#EDF4F6', card:'#FFFFFF', ink:'#0F2A31', mute:'#6F8A91', field:'#E9F1F3', accent:'#0E7C86', accentSoft:'#D5ECEE', second:'#FFAE5E', done:'#0E7C86', dark:'#0F2A31', darkText:'#EDF4F6', ring:'#DDE9EC'},
+];
+
+const home = v => `
+<div class="phone" style="${vars(v)}">
+  <div style="padding:50px 18px 0">
+    <div class="mute" style="font-size:13px;font-weight:600">Good evening</div>
+    <div style="font-size:28px;font-weight:800;letter-spacing:-0.6px">Push day today</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:92px;gap:10px;padding:14px">
+    <div class="card" style="grid-row:span 2;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="${v.ring}" stroke-width="12"/><circle cx="55" cy="55" r="46" fill="none" stroke="${v.accent}" stroke-width="12" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="72" transform="rotate(-90 55 55)"/><circle cx="55" cy="55" r="30" fill="none" stroke="${v.ring}" stroke-width="10"/><circle cx="55" cy="55" r="30" fill="none" stroke="${v.second}" stroke-width="10" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="90" transform="rotate(-90 55 55)"/></svg>
+      <div class="mute" style="font-size:12px;font-weight:600;margin-top:6px">Weekly volume · sets</div>
+    </div>
+    <div style="background:${v.accent};color:${v.name.startsWith('3')?'#0F1113':'#fff'};border-radius:24px;padding:14px"><div style="font-size:12px;font-weight:600;opacity:.85">Streak</div><div class="num" style="font-size:28px;font-weight:800">6 wks</div></div>
+    <div class="card" style="padding:14px"><div class="mute" style="font-size:12px;font-weight:600">Records</div><div class="num" style="font-size:28px;font-weight:800">4 <span style="font-size:13px;color:${v.second}">this month</span></div></div>
+    <div class="card" style="grid-column:span 2;padding:14px;display:flex;justify-content:space-between;align-items:center">
+      <div><div class="mute" style="font-size:12px;font-weight:600">Bench est. max</div><div class="num" style="font-size:26px;font-weight:800">104.5 kg</div><div style="font-size:12px;color:${v.accent};font-weight:600">+6.5 kg in 3 months</div></div>
+      <svg width="120" height="50" viewBox="0 0 120 50"><path d="M0 44 C20 40 30 38 45 30 S75 22 90 14 S110 8 120 5" fill="none" stroke="${v.accent}" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+  <div style="margin:0 14px;background:${v.dark};color:${v.darkText};border-radius:24px;padding:16px;display:flex;justify-content:space-between;align-items:center">
+    <div><div style="font-weight:800;font-size:17px">Start push day</div><div style="font-size:12px;opacity:.7">5 exercises · last done Thursday</div></div>
+    <div style="width:46px;height:46px;border-radius:50%;background:${v.name.startsWith('3')?'#0F1113':v.second};color:${v.name.startsWith('3')?'#C8F169':v.dark};display:flex;align-items:center;justify-content:center;font-size:16px">▶</div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:70px;background:${v.card};display:flex;justify-content:space-around;align-items:center;font-size:12px;font-weight:600" class="mute">
+    <span style="color:${v.accent}">Workout</span><span>History</span><span>Progress</span><span>More</span>
+  </div>
+</div>`;
+
+const row = (n, w, r, on) => `
+  <span class="mute" style="font-size:12px">${n}</span>
+  <span class="cell${on?' on':''}">${w}</span><span class="cell${on?' on':''}">${r}</span>
+  ${on ? `<span style="height:44px;border-radius:14px;background:var(--done);color:${'var(--onDone)'};display:flex;align-items:center;justify-content:center">✓</span>`
+       : `<span style="height:44px;border-radius:14px;background:var(--field)"></span>`}`;
+
+const workout = v => `
+<div class="phone" style="${vars(v)}">
+  <div style="padding:50px 18px 6px;display:flex;justify-content:space-between;align-items:center">
+    <div><div style="font-size:22px;font-weight:800">Push day</div><div class="num mute" style="font-size:13px;font-weight:600">24 min · 3 of 15 sets</div></div>
+    <div style="border:2px solid var(--ink);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px">Finish</div>
+  </div>
+  <div style="height:6px;margin:4px 18px 10px;background:${v.ring};border-radius:3px"><div style="width:20%;height:6px;background:${v.accent};border-radius:3px"></div></div>
+  <div class="card" style="margin:0 12px;padding:16px">
+    <div style="font-size:18px;font-weight:800">Bench press</div>
+    <div class="mute" style="display:inline-block;background:var(--field);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;margin:6px 0 10px">Last time 80 × 8 · 8 · 7</div>
+    <div class="num" style="display:grid;grid-template-columns:20px 1fr 1fr 46px;gap:6px;align-items:center;font-size:21px;font-weight:800">
+      ${row(1,'82.5',8,true)}${row(2,'82.5',8,false)}${row(3,'82.5',7,false)}
+    </div>
+    <div style="margin-top:10px;font-size:13px;font-weight:600;color:${v.second}">New record · est. max 104.5 kg</div>
+  </div>
+  <div class="card" style="margin:10px 12px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+    <svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" fill="none" stroke="${v.ring}" stroke-width="6"/><circle cx="27" cy="27" r="22" fill="none" stroke="${v.accent}" stroke-width="6" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="40" transform="rotate(-90 27 27)"/></svg>
+    <div style="flex:1"><div class="mute" style="font-size:12px;font-weight:600">Resting</div><div class="num" style="font-size:26px;font-weight:800">1:42</div></div>
+    <div class="mute" style="font-weight:800">Skip</div>
+  </div>
+  <div class="card" style="margin:0 12px;padding:16px"><div style="font-size:18px;font-weight:800">Overhead press</div><div class="mute" style="font-size:12px;font-weight:600">3 sets · last 22 × 10</div></div>
+</div>`;
+
+function vars(v){
+  return `--font:${v.font},system-ui,sans-serif;--bg:${v.bg};--card:${v.card};--ink:${v.ink};--mute:${v.mute};--field:${v.field};--accent:${v.accent};--accentSoft:${v.accentSoft};--done:${v.done};--onDone:${v.name.startsWith('3')?'#0F1113':'#fff'}`;
+}
+
+document.getElementById('out').innerHTML = variants.map(v => `
+<section>
+  <h2>${v.name} <span style="font-weight:400;color:#77766f;font-size:16px">· font: ${v.fontName}</span></h2>
+  <p class="why">${v.why}</p>
+  <div class="sw">${[v.bg,v.card,v.ink,v.accent,v.second].map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div>
+  <div class="pair">
+    <div>${home(v)}<div class="lbl">Home</div></div>
+    <div>${workout(v)}<div class="lbl">Workout</div></div>
+  </div>
+</section>`).join('') + '<div style="height:40px"></div>';
+</script>
+</body>
+</html>

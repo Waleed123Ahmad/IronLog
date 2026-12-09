@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IronLog – 3 new UI directions (round 2)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@500;700&family=Doto:wght@700;900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#dcdcd8;font-family:'Geist',system-ui,sans-serif;color:#1c1c1a}
+  header{max-width:1240px;margin:0 auto;padding:32px 24px 0}
+  h1{font-size:28px;margin:0 0 6px}
+  header p{margin:0;color:#55544f;max-width:760px;line-height:1.5}
+  section{max-width:1240px;margin:0 auto;padding:28px 24px 12px;border-bottom:1px solid #c6c5c0}
+  section h2{font-size:22px;margin:0 0 4px}
+  .why{color:#55544f;line-height:1.5;margin:0 0 18px;max-width:820px}
+  .pair{display:flex;gap:28px;flex-wrap:wrap}
+  .phone{width:300px;height:640px;border-radius:44px;border:9px solid #111;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .lbl{font-size:13px;color:#55544f;margin-top:8px;text-align:center}
+  .num{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header>
+  <h1>IronLog: round 2</h1>
+  <p>Three directions drawn from what actually shipped and won in 2026: Apple's Liquid Glass and Google's Material 3 Expressive, the light, calm health apps (Bevel was Apple Watch App of the Year, Gentler Streak gets praised for its charts), and Nothing's dot-matrix hardware look. Each shows the home screen and the workout screen.</p>
+</header>
+
+<!-- ============ A. NATIVE GLASS ============ -->
+<section>
+  <h2>A. Native glass</h2>
+  <p class="why">Follows the 2026 platform look (iOS 26 Liquid Glass, Material 3 Expressive). The content stays flat and clean; only the floating controls (tab bar, rest timer, finish) are glass. Big rounded shapes, one strong colour per muscle group, and springy motion when you tick a set. It feels like a first-party Apple or Google app.</p>
+  <div class="pair">
+    <div>
+      <div class="phone" style="background:#F2F2F7;font-family:-apple-system,'Geist',sans-serif">
+        <div style="padding:52px 20px 0">
+          <div style="font-size:13px;color:#8E8E93;font-weight:500">Saturday, 6 December</div>
+          <div style="font-size:34px;font-weight:700;letter-spacing:-0.8px">Today</div>
+        </div>
+        <div style="margin:14px 14px 0;border-radius:28px;background:#FF5A36;color:#fff;padding:18px">
+          <div style="font-size:13px;opacity:.85">Up next</div>
+          <div style="font-size:26px;font-weight:700;letter-spacing:-0.5px">Push day</div>
+          <div style="font-size:14px;opacity:.9;margin-top:2px">5 exercises · about 55 min</div>
+          <div style="margin-top:14px;background:#fff;color:#FF5A36;border-radius:999px;padding:12px;text-align:center;font-weight:700">Start workout</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 14px">
+          <div style="background:#fff;border-radius:22px;padding:14px"><div style="font-size:12px;color:#8E8E93">This week</div><div class="num" style="font-size:26px;font-weight:700">3<span style="font-size:15px;color:#8E8E93"> / 4</span></div><div style="display:flex;gap:4px;margin-top:6px"><i style="flex:1;height:6px;border-radius:3px;background:#FF5A36"></i><i style="flex:1;height:6px;border-radius:3px;background:#FF5A36"></i><i style="flex:1;height:6px;border-radius:3px;background:#FF5A36"></i><i style="flex:1;height:6px;border-radius:3px;background:#E5E5EA"></i></div></div>
+          <div style="background:#fff;border-radius:22px;padding:14px"><div style="font-size:12px;color:#8E8E93">Squat est. max</div><div class="num" style="font-size:26px;font-weight:700">142<span style="font-size:14px;color:#8E8E93"> kg</span></div><svg width="110" height="22" viewBox="0 0 110 22"><polyline points="0,20 20,17 40,16 60,11 80,9 110,3" fill="none" stroke="#34C759" stroke-width="3" stroke-linecap="round"/></svg></div>
+        </div>
+        <div style="margin:0 14px;background:#fff;border-radius:22px;padding:6px 14px">
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F2F2F7"><span style="font-weight:600">Pull day</span><span style="color:#8E8E93">Thu</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0"><span style="font-weight:600">Leg day</span><span style="color:#8E8E93">Tue</span></div>
+        </div>
+        <div style="position:absolute;left:14px;right:14px;bottom:16px;height:62px;border-radius:999px;background:rgba(255,255,255,.55);backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8);border:1px solid rgba(255,255,255,.8);display:flex;justify-content:space-around;align-items:center;font-size:12px;font-weight:600;color:#3A3A3C">
+          <span style="color:#FF5A36">Workout</span><span>History</span><span>Progress</span><span>More</span>
+        </div>
+      </div>
+      <div class="lbl">Home</div>
+    </div>
+    <div>
+      <div class="phone" style="background:#F2F2F7;font-family:-apple-system,'Geist',sans-serif">
+        <div style="padding:52px 20px 8px;display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-size:24px;font-weight:700">Push day</div><div class="num" style="color:#8E8E93;font-size:14px">24:13</div></div>
+          <div style="background:#34C759;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700">Finish</div>
+        </div>
+        <div style="margin:0 12px;background:#fff;border-radius:26px;padding:16px">
+          <div style="display:flex;align-items:center;gap:8px"><i style="width:10px;height:10px;border-radius:50%;background:#FF5A36"></i><span style="font-size:19px;font-weight:700">Bench press</span></div>
+          <div style="font-size:13px;color:#8E8E93;margin:2px 0 10px">Last time 80 kg × 8, 8, 7</div>
+          <div class="num" style="display:grid;grid-template-columns:22px 1fr 1fr 46px;gap:6px;align-items:center;font-size:22px;font-weight:700">
+            <span style="font-size:13px;color:#8E8E93">1</span><span style="background:#FFF0EC;border-radius:14px;padding:8px;text-align:center">82.5</span><span style="background:#FFF0EC;border-radius:14px;padding:8px;text-align:center">8</span><span style="height:44px;border-radius:50%;background:#FF5A36;color:#fff;display:flex;align-items:center;justify-content:center">✓</span>
+            <span style="font-size:13px;color:#8E8E93">2</span><span style="background:#F2F2F7;border-radius:14px;padding:8px;text-align:center">82.5</span><span style="background:#F2F2F7;border-radius:14px;padding:8px;text-align:center">8</span><span style="height:44px;border-radius:50%;border:2px solid #D1D1D6"></span>
+            <span style="font-size:13px;color:#8E8E93">3</span><span style="background:#F2F2F7;border-radius:14px;padding:8px;text-align:center">82.5</span><span style="background:#F2F2F7;border-radius:14px;padding:8px;text-align:center">7</span><span style="height:44px;border-radius:50%;border:2px solid #D1D1D6"></span>
+          </div>
+          <div style="margin-top:10px;font-size:13px;font-weight:600;color:#FF9500">New record · est. max 104.5 kg</div>
+        </div>
+        <div style="margin:10px 12px 0;background:#fff;border-radius:26px;padding:16px">
+          <div style="display:flex;align-items:center;gap:8px"><i style="width:10px;height:10px;border-radius:50%;background:#5E5CE6"></i><span style="font-size:19px;font-weight:700">Overhead press</span></div>
+          <div style="font-size:13px;color:#8E8E93">Last time 22 kg × 10, 10, 9</div>
+        </div>
+        <div style="position:absolute;left:14px;right:14px;bottom:16px;height:66px;border-radius:999px;background:rgba(30,30,32,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;display:flex;align-items:center;padding:0 10px 0 22px;gap:10px">
+          <span style="font-size:13px;opacity:.8">Rest</span><span class="num" style="font-size:28px;font-weight:700;flex:1">1:42</span>
+          <span style="background:rgba(255,255,255,.18);border-radius:999px;padding:8px 12px;font-size:13px">+15</span><span style="background:#fff;color:#000;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700">Skip</span>
+        </div>
+      </div>
+      <div class="lbl">Workout</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ B. CALM HEALTH ============ -->
+<section>
+  <h2>B. Calm health</h2>
+  <p class="why">In the spirit of Bevel, Gentler Streak and Tide Guide: light, airy and data-first. A bento grid of your numbers on home, soft muscle-group colours, rings and charts doing the talking, and a palette that shifts from cool morning tones to warm evening tones with the time of day. It feels premium and calm instead of aggressive.</p>
+  <div class="pair">
+    <div>
+      <div class="phone" style="background:#F6F4EF;font-family:'Manrope',sans-serif;color:#22201C">
+        <div style="padding:50px 18px 0;display:flex;justify-content:space-between;align-items:end">
+          <div><div style="font-size:13px;color:#8C877D;font-weight:700">Good evening</div><div style="font-size:28px;font-weight:800;letter-spacing:-0.6px">Push day today</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:92px;gap:10px;padding:14px">
+          <div style="grid-row:span 2;background:#fff;border-radius:24px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="#EFEBE3" stroke-width="12"/><circle cx="55" cy="55" r="46" fill="none" stroke="#E9845B" stroke-width="12" stroke-linecap="round" stroke-dasharray="289" stroke-dasharray="289" stroke-dashoffset="72" transform="rotate(-90 55 55)"/><circle cx="55" cy="55" r="30" fill="none" stroke="#EFEBE3" stroke-width="10"/><circle cx="55" cy="55" r="30" fill="none" stroke="#7BA88C" stroke-width="10" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="90" transform="rotate(-90 55 55)"/></svg>
+            <div style="font-size:12px;color:#8C877D;font-weight:700;margin-top:6px">Weekly volume · sets</div>
+          </div>
+          <div style="background:#E9845B;color:#fff;border-radius:24px;padding:14px"><div style="font-size:12px;font-weight:700;opacity:.85">Streak</div><div class="num" style="font-size:28px;font-weight:800">6 wks</div></div>
+          <div style="background:#fff;border-radius:24px;padding:14px"><div style="font-size:12px;color:#8C877D;font-weight:700">Records</div><div class="num" style="font-size:28px;font-weight:800">4 <span style="font-size:13px;color:#7BA88C">this month</span></div></div>
+          <div style="grid-column:span 2;background:#fff;border-radius:24px;padding:14px;display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:12px;color:#8C877D;font-weight:700">Bench est. max</div><div class="num" style="font-size:26px;font-weight:800">104.5 kg</div><div style="font-size:12px;color:#7BA88C;font-weight:700">+6.5 kg in 3 months</div></div>
+            <svg width="120" height="50" viewBox="0 0 120 50"><path d="M0 44 C20 40 30 38 45 30 S75 22 90 14 S110 8 120 5" fill="none" stroke="#E9845B" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div style="margin:0 14px;background:#22201C;color:#F6F4EF;border-radius:24px;padding:16px;display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-weight:800;font-size:17px">Start push day</div><div style="font-size:12px;color:#B5AFA3">5 exercises · last done Thursday</div></div>
+          <div style="width:46px;height:46px;border-radius:50%;background:#E9845B;display:flex;align-items:center;justify-content:center;font-size:18px">▶</div>
+        </div>
+      </div>
+      <div class="lbl">Home (bento)</div>
+    </div>
+    <div>
+      <div class="phone" style="background:#F6F4EF;font-family:'Manrope',sans-serif;color:#22201C">
+        <div style="padding:50px 18px 6px;display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-size:22px;font-weight:800">Push day</div><div class="num" style="font-size:13px;color:#8C877D;font-weight:700">24 min · 3 of 15 sets</div></div>
+          <div style="border:2px solid #22201C;border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px">Finish</div>
+        </div>
+        <div style="height:6px;margin:4px 18px 10px;background:#EFEBE3;border-radius:3px"><div style="width:20%;height:6px;background:#E9845B;border-radius:3px"></div></div>
+        <div style="margin:0 12px;background:#fff;border-radius:24px;padding:16px">
+          <div style="font-size:18px;font-weight:800">Bench press</div>
+          <div style="display:inline-block;background:#F6F4EF;border-radius:999px;padding:4px 10px;font-size:12px;color:#8C877D;font-weight:700;margin:6px 0 10px">Last time 80 × 8 · 8 · 7</div>
+          <div class="num" style="display:grid;grid-template-columns:20px 1fr 1fr 46px;gap:6px;align-items:center;font-size:21px;font-weight:800">
+            <span style="font-size:12px;color:#8C877D">1</span><span style="text-align:center;padding:8px;border-radius:14px;background:#FBEDE6">82.5</span><span style="text-align:center;padding:8px;border-radius:14px;background:#FBEDE6">8</span><span style="height:44px;border-radius:14px;background:#7BA88C;color:#fff;display:flex;align-items:center;justify-content:center">✓</span>
+            <span style="font-size:12px;color:#8C877D">2</span><span style="text-align:center;padding:8px;border-radius:14px;background:#F6F4EF">82.5</span><span style="text-align:center;padding:8px;border-radius:14px;background:#F6F4EF">8</span><span style="height:44px;border-radius:14px;background:#F6F4EF"></span>
+            <span style="font-size:12px;color:#8C877D">3</span><span style="text-align:center;padding:8px;border-radius:14px;background:#F6F4EF">82.5</span><span style="text-align:center;padding:8px;border-radius:14px;background:#F6F4EF">7</span><span style="height:44px;border-radius:14px;background:#F6F4EF"></span>
+          </div>
+        </div>
+        <div style="margin:10px 12px;background:#fff;border-radius:24px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+          <svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" fill="none" stroke="#EFEBE3" stroke-width="6"/><circle cx="27" cy="27" r="22" fill="none" stroke="#E9845B" stroke-width="6" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="40" transform="rotate(-90 27 27)"/></svg>
+          <div style="flex:1"><div style="font-size:12px;color:#8C877D;font-weight:700">Resting</div><div class="num" style="font-size:26px;font-weight:800">1:42</div></div>
+          <div style="font-weight:800;color:#8C877D">Skip</div>
+        </div>
+        <div style="margin:0 12px;background:#fff;border-radius:24px;padding:16px"><div style="font-size:18px;font-weight:800">Overhead press</div><div style="font-size:12px;color:#8C877D;font-weight:700">3 sets · last 22 × 10</div></div>
+      </div>
+      <div class="lbl">Workout</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ C. HARDWARE ============ -->
+<section>
+  <h2>C. Hardware</h2>
+  <p class="why">Inspired by Nothing's dot-matrix design and by real gym equipment displays. The numbers use a dot-matrix display font like a treadmill or a competition clock, the buttons look like physical keys you press, and the screen is monochrome with one red LED accent. It is playful but still very readable, and nothing else in the gym-app space looks like it.</p>
+  <div class="pair">
+    <div>
+      <div class="phone" style="background:#ECECEA;font-family:'Geist',sans-serif;color:#141414">
+        <div style="padding:50px 18px 0;display:flex;justify-content:space-between;font-family:'Geist Mono';font-size:12px;color:#7A7A76"><span>SAT 06.12</span><span>● IRONLOG</span></div>
+        <div style="margin:12px 14px 0;background:#141414;color:#F2F2EE;border-radius:24px;padding:18px">
+          <div style="font-family:'Geist Mono';font-size:11px;color:#8A8A86">NEXT SESSION</div>
+          <div style="font-family:'Doto';font-weight:900;font-size:40px;line-height:1.05;margin-top:4px">PUSH</div>
+          <div style="font-size:13px;color:#B9B9B4">Bench · OHP · Incline · Raises · Pushdown</div>
+          <div style="margin-top:14px;background:#F2F2EE;color:#141414;border-radius:14px;padding:13px;text-align:center;font-weight:700;box-shadow:inset 0 -3px 0 #BDBDB8">Start session</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 14px">
+          <div style="background:#F7F7F5;border-radius:20px;padding:14px;box-shadow:inset 0 0 0 1px #DADAD6"><div style="font-family:'Geist Mono';font-size:11px;color:#7A7A76">SQUAT MAX</div><div style="font-family:'Doto';font-weight:900;font-size:34px">142</div></div>
+          <div style="background:#F7F7F5;border-radius:20px;padding:14px;box-shadow:inset 0 0 0 1px #DADAD6"><div style="font-family:'Geist Mono';font-size:11px;color:#7A7A76">WEEK</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px"><i style="aspect-ratio:1;border-radius:50%;background:#E8322B"></i><i style="aspect-ratio:1;border-radius:50%;background:#D6D6D2"></i><i style="aspect-ratio:1;border-radius:50%;background:#E8322B"></i><i style="aspect-ratio:1;border-radius:50%;background:#D6D6D2"></i><i style="aspect-ratio:1;border-radius:50%;background:#E8322B"></i><i style="aspect-ratio:1;border-radius:50%;background:#141414"></i><i style="aspect-ratio:1;border-radius:50%;background:#D6D6D2"></i></div></div>
+        </div>
+        <div style="margin:0 14px;background:#F7F7F5;border-radius:20px;padding:14px;box-shadow:inset 0 0 0 1px #DADAD6">
+          <div style="font-family:'Geist Mono';font-size:11px;color:#7A7A76">BENCH · EST. MAX · 3 MONTHS</div>
+          <svg width="250" height="60" viewBox="0 0 250 60"><g fill="#141414"><circle cx="5" cy="52" r="3"/><circle cx="25" cy="50" r="3"/><circle cx="45" cy="47" r="3"/><circle cx="65" cy="47" r="3"/><circle cx="85" cy="42" r="3"/><circle cx="105" cy="40" r="3"/><circle cx="125" cy="36" r="3"/><circle cx="145" cy="33" r="3"/><circle cx="165" cy="30" r="3"/><circle cx="185" cy="24" r="3"/><circle cx="205" cy="20" r="3"/><circle cx="225" cy="16" r="3"/></g><circle cx="245" cy="8" r="4" fill="#E8322B"/></svg>
+        </div>
+      </div>
+      <div class="lbl">Home</div>
+    </div>
+    <div>
+      <div class="phone" style="background:#ECECEA;font-family:'Geist',sans-serif;color:#141414">
+        <div style="padding:50px 18px 8px;display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-weight:700;font-size:20px">Push</div><div style="font-family:'Geist Mono';font-size:12px;color:#7A7A76">00:24:13</div></div>
+          <div style="background:#E8322B;color:#fff;border-radius:12px;padding:9px 14px;font-weight:700;box-shadow:inset 0 -3px 0 #A31F1A">Finish</div>
+        </div>
+        <div style="margin:0 12px;background:#F7F7F5;border-radius:22px;padding:14px;box-shadow:inset 0 0 0 1px #DADAD6">
+          <div style="font-weight:700;font-size:18px">Bench press</div>
+          <div style="font-family:'Geist Mono';font-size:11px;color:#7A7A76;margin:2px 0 10px">LAST 80×8 80×8 80×7</div>
+          <div style="display:grid;grid-template-columns:18px 1fr 1fr 48px;gap:6px;align-items:center">
+            <span style="font-family:'Geist Mono';font-size:11px;color:#7A7A76">1</span>
+            <span style="background:#141414;color:#F2F2EE;border-radius:12px;padding:6px;text-align:center;font-family:'Doto';font-weight:900;font-size:26px">82.5</span>
+            <span style="background:#141414;color:#F2F2EE;border-radius:12px;padding:6px;text-align:center;font-family:'Doto';font-weight:900;font-size:26px">8</span>
+            <span style="height:48px;border-radius:12px;background:#E8322B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:inset 0 3px 0 #A31F1A">✓</span>
+            <span style="font-family:'Geist Mono';font-size:11px;color:#7A7A76">2</span>
+            <span style="background:#E2E2DE;border-radius:12px;padding:6px;text-align:center;font-family:'Doto';font-weight:900;font-size:26px">82.5</span>
+            <span style="background:#E2E2DE;border-radius:12px;padding:6px;text-align:center;font-family:'Doto';font-weight:900;font-size:26px">8</span>
+            <span style="height:48px;border-radius:12px;background:#F7F7F5;box-shadow:inset 0 -3px 0 #CFCFCB,inset 0 0 0 1px #D6D6D2"></span>
+            <span style="font-family:'Geist Mono';font-size:11px;color:#7A7A76">3</span>
+            <span style="background:#E2E2DE;border-radius:12px;padding:6px;text-align:center;font-family:'Doto';font-weight:900;font-size:26px">82.5</span>
+            <span style="background:#E2E2DE;border-radius:12px;padding:6px;text-align:center;font-family:'Doto';font-weight:900;font-size:26px">7</span>
+            <span style="height:48px;border-radius:12px;background:#F7F7F5;box-shadow:inset 0 -3px 0 #CFCFCB,inset 0 0 0 1px #D6D6D2"></span>
+          </div>
+          <div style="font-family:'Geist Mono';font-size:11px;color:#E8322B;margin-top:10px">● NEW RECORD — EST. MAX 104.5</div>
+        </div>
+        <div style="margin:10px 12px 0;background:#F7F7F5;border-radius:22px;padding:14px;box-shadow:inset 0 0 0 1px #DADAD6"><div style="font-weight:700;font-size:18px">Overhead press</div><div style="font-family:'Geist Mono';font-size:11px;color:#7A7A76">LAST 22×10 22×10 22×9</div></div>
+        <div style="position:absolute;left:12px;right:12px;bottom:16px;background:#141414;color:#F2F2EE;border-radius:22px;padding:12px 16px;display:flex;align-items:center;gap:10px">
+          <span style="font-family:'Geist Mono';font-size:11px;color:#8A8A86">REST</span><span style="font-family:'Doto';font-weight:900;font-size:40px;flex:1;line-height:1">1:42</span>
+          <span style="border:1px solid #3A3A38;border-radius:10px;padding:8px 10px;font-family:'Geist Mono';font-size:12px">+15</span><span style="background:#F2F2EE;color:#141414;border-radius:10px;padding:8px 10px;font-family:'Geist Mono';font-size:12px;font-weight:700">SKIP</span>
+        </div>
+      </div>
+      <div class="lbl">Workout</div>
+    </div>
+  </div>
+</section>
+<div style="height:40px"></div>
+</body>
+</html>
