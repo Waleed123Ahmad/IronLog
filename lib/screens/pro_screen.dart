@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -112,10 +111,10 @@ class ProScreen extends StatelessWidget {
                 child: Text(store.message!,
                     textAlign: TextAlign.center, style: const TextStyle(color: Palette.danger)),
               ),
-            if (kDebugMode)
+            if (kDemoTools)
               TextButton(
                 onPressed: s.unlockPro,
-                child: const Text('Unlock without paying (debug builds only)'),
+                child: const Text('Unlock without paying (demo builds only)'),
               ),
           ],
           const SizedBox(height: 10),

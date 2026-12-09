@@ -33,6 +33,11 @@ class WorkoutSummary {
       this.weekVolume, this.lastWeekVolume, this.progression);
 }
 
+/// Demo tools (sample history, free Pro) for debug builds and for store
+/// screenshot builds made with `--dart-define=IRONLOG_DEMO=true`. Store
+/// builds never set it.
+const kDemoTools = kDebugMode || bool.fromEnvironment('IRONLOG_DEMO');
+
 class AppState extends ChangeNotifier {
   AppState(this._store);
 

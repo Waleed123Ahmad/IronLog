@@ -1,17 +1,20 @@
-# ironlog
+# IronLog
 
-A new Flutter project.
+A fast, offline strength-training log built with Flutter. It remembers every set, shows last time's numbers behind today's, and runs a rest timer that reaches your lock screen. No account and no server: data stays on the phone.
 
-## Getting Started
+- **Free:** logging, last-time "ghost" numbers, supersets, set types, RPE, warm-up calculator, notes, rest timer (live lock-screen countdown on Android), history, records, CSV import from Strong/Hevy and CSV export.
+- **Pro ($9.99 one-time, product `ironlog_pro`):** full progress history, plate calculator, auto-progressing programs, muscle map, automatic backups, accent themes.
 
-This project is a starting point for a Flutter application.
+## Develop
 
-A few resources to get you started if this is your first Flutter project:
+```
+flutter pub get
+flutter test
+flutter run
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Data is one JSON file in app storage (`lib/data/storage_io.dart`); the web build uses local storage.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Release
+
+See [store/RELEASE.md](store/RELEASE.md) for the step-by-step guide to Google Play and the App Store, [store/LISTING.md](store/LISTING.md) for the store text, and [PRIVACY.md](PRIVACY.md) for the privacy policy. Store screenshots, icons and videos are in `store/`; the scripts that make them are in `branding/`.

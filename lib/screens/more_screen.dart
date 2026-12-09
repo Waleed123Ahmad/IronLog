@@ -210,8 +210,8 @@ class MoreScreen extends StatelessWidget {
                 if (!await requirePro(context, ProFeature.backups) || !context.mounted) return;
                 Navigator.of(context).push(MaterialPageRoute(builder: (_) => const BackupsScreen()));
               }),
-            if (kDebugMode)
-              go(Icons.science_outlined, 'Load demo history', 'Debug builds only: 3 months of sample training',
+            if (kDemoTools)
+              go(Icons.science_outlined, 'Load demo history', 'Demo builds only: 3 months of sample training',
                   () {
                 s.loadDemoData();
                 _toast(context, 'Demo history added.');
