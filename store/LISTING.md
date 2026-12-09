@@ -4,6 +4,8 @@ Copy these into App Store Connect and Google Play Console. Character limits are 
 
 The app is in English, Arabic and Turkish. Arabic and Turkish store text: [LISTING.ar.md](LISTING.ar.md), [LISTING.tr.md](LISTING.tr.md).
 
+Before release, a native speaker should check each language. Send them `translation-review-ar.csv` or `translation-review-tr.csv` (opens in Excel or Google Sheets; every app string and exercise name, with a column for corrections) together with the matching LISTING file.
+
 ## Shared
 
 | Field | Value |
