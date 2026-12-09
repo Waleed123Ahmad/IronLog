@@ -1,6 +1,8 @@
 // Core data model for IronLog. All weights are stored in kilograms; the UI
 // converts to the user's display unit.
 
+import 'l10n/l10n.dart';
+
 enum Unit { kg, lb }
 
 int _idCounter = 0;
@@ -22,6 +24,13 @@ class Exercise {
     this.custom = false,
   });
 
+  /// The name to show: built-in names are translated, typed names are not.
+  String get label => custom ? name : exerciseName(name);
+
+  /// Muscle group and equipment in the current language.
+  String get muscleLabel => t(muscle);
+  String get equipmentLabel => t(equipment);
+
   Map<String, dynamic> toJson() =>
       {'id': id, 'name': name, 'muscle': muscle, 'equipment': equipment};
 
@@ -41,11 +50,12 @@ enum SetType {
   drop('D', 'Drop set'),
   failure('F', 'To failure');
 
-  const SetType(this.code, this.label);
+  const SetType(this.code, this._label);
 
   /// One-letter code, as Strong writes it in its "Set Order" column.
   final String code;
-  final String label;
+  final String _label;
+  String get label => t(_label);
 
   static SetType fromCode(String? c) => switch (c?.trim().toUpperCase()) {
         'W' || 'WARMUP' || 'WARM-UP' || 'WARM_UP' => SetType.warmup,
@@ -104,7 +114,7 @@ String rpeLabel(double rpe) {
   final r = rpe == rpe.roundToDouble() ? '${rpe.round()}' : '$rpe';
   final rir = 10 - rpe;
   final rirText = rir == rir.roundToDouble() ? '${rir.round()}' : '$rir';
-  return 'RPE $r · $rirText in reserve';
+  return t('RPE {0} · {1} in reserve', [r, rirText]);
 }
 
 class WorkoutExercise {
@@ -320,6 +330,7 @@ class Settings {
   int weeklyGoal;
   bool keepAwake;
   String accent; // theme accent id (Pro)
+  String lang; // 'en', 'ar', 'tr', or '' to follow the phone
   bool onboarded;
   double barKg;
   double barLb;
@@ -332,6 +343,7 @@ class Settings {
     this.weeklyGoal = 4,
     this.keepAwake = true,
     this.accent = 'lime',
+    this.lang = '',
     this.onboarded = false,
     this.barKg = 20,
     this.barLb = 45,
@@ -346,6 +358,7 @@ class Settings {
         'goal': weeklyGoal,
         'awake': keepAwake,
         'accent': accent,
+        'lang': lang,
         'onboarded': onboarded,
         'barKg': barKg,
         'barLb': barLb,
@@ -359,6 +372,7 @@ class Settings {
         weeklyGoal: j['goal'] ?? 4,
         keepAwake: j['awake'] ?? true,
         accent: j['accent'] ?? 'lime',
+        lang: j['lang'] ?? '',
         // Data saved before onboarding existed belongs to a returning user.
         onboarded: j['onboarded'] ?? true,
         barKg: (j['barKg'] as num?)?.toDouble() ?? 20,

@@ -2,6 +2,8 @@
 
 Copy these into App Store Connect and Google Play Console. Character limits are noted; every field below fits.
 
+The app is in English, Arabic and Turkish. Arabic and Turkish store text: [LISTING.ar.md](LISTING.ar.md), [LISTING.tr.md](LISTING.tr.md).
+
 ## Shared
 
 | Field | Value |
@@ -51,6 +53,7 @@ Copy these into App Store Connect and Google Play Console. Character limits are 
 > • No account, no sign-up, no ads, no tracking
 > • Works with no signal
 > • Import your history from Strong or Hevy; export to CSV any time
+> • In English, Arabic and Turkish
 >
 > IRONLOG PRO, ONE PAYMENT
 > One $9.99 purchase unlocks Pro for good. No subscription.

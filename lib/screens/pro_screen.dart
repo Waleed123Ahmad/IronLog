@@ -5,6 +5,7 @@ import '../services/pro_store.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/signature.dart';
+import '../l10n/l10n.dart';
 
 /// Pro features, in the order the upgrade screen lists them.
 enum ProFeature {
@@ -16,10 +17,13 @@ enum ProFeature {
   backups('Automatic backups', 'Daily backups, plus one tap to save to Drive or iCloud', Icons.backup_outlined),
   themes('Themes', 'Swap the lime for another accent colour', Icons.palette_outlined);
 
-  const ProFeature(this.title, this.blurb, this.icon);
-  final String title;
-  final String blurb;
+  const ProFeature(this._title, this._blurb, this.icon);
+  final String _title;
+  final String _blurb;
   final IconData icon;
+
+  String get title => t(_title);
+  String get blurb => t(_blurb);
 }
 
 /// Returns true if Pro is unlocked, otherwise shows the upgrade screen
@@ -43,16 +47,15 @@ class ProScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 32),
         children: [
-          MonoLabel('IronLog Pro', color: Palette.lime, size: 11),
+          MonoLabel(t('IronLog Pro'), color: Palette.lime, size: 11),
           const SizedBox(height: 6),
-          Text('One payment.', style: display(34)),
-          Text('Yours forever.', style: display(34, color: Palette.lime)),
+          Text(t('One payment.'), style: display(34)),
+          Text(t('Yours forever.'), style: display(34, color: Palette.lime)),
           const SizedBox(height: 10),
-          const Text(
-            'Logging, last-time numbers, the rest timer, history and CSV export stay free forever. '
-            'Pro adds the tools that help you keep getting stronger.',
+          Text(
+            t('Logging, last-time numbers, the rest timer, history and CSV export stay free forever. Pro adds the tools that help you keep getting stronger.'),
             style: TextStyle(color: Palette.mute, height: 1.45),
           ),
           const SizedBox(height: 18),
@@ -91,7 +94,7 @@ class ProScreen extends StatelessWidget {
                 children: [
                   Icon(Icons.check_circle, color: Palette.lime),
                   const SizedBox(width: 12),
-                  Text('Pro is unlocked. Thank you.', style: display(18)),
+                  Text(t('Pro is unlocked. Thank you.'), style: display(18)),
                 ],
               ),
             )
@@ -101,10 +104,10 @@ class ProScreen extends StatelessWidget {
               child: store.busy
                   ? const SizedBox(
                       width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Palette.bg))
-                  : Text('Unlock for ${store.price}'),
+                  : Text(t('Unlock for {0}', [store.price])),
             ),
             const SizedBox(height: 6),
-            TextButton(onPressed: store.busy ? null : store.restore, child: const Text('Restore purchase')),
+            TextButton(onPressed: store.busy ? null : store.restore, child: Text(t('Restore purchase'))),
             if (store.message != null)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
@@ -114,11 +117,11 @@ class ProScreen extends StatelessWidget {
             if (kDemoTools)
               TextButton(
                 onPressed: s.unlockPro,
-                child: const Text('Unlock without paying (demo builds only)'),
+                child: Text(t('Unlock without paying (demo builds only)')),
               ),
           ],
           const SizedBox(height: 10),
-          const Text('No subscription. No account. Your data never leaves your phone.',
+          Text(t('No subscription. No account. Your data never leaves your phone.'),
               textAlign: TextAlign.center, style: TextStyle(color: Palette.mute, fontSize: 12)),
         ],
       ),

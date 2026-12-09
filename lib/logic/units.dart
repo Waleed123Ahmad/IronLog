@@ -1,4 +1,5 @@
 import '../models.dart';
+import '../l10n/l10n.dart';
 
 const double kgPerLb = 0.45359237;
 
@@ -31,7 +32,7 @@ String fmtDuration(Duration d) {
   final h = d.inHours;
   final m = d.inMinutes.remainder(60);
   final s = d.inSeconds.remainder(60);
-  if (h > 0) return '${h}h ${m.toString().padLeft(2, '0')}m';
+  if (h > 0) return t('{0}h {1}m', [h, m.toString().padLeft(2, '0')]);
   return '$m:${s.toString().padLeft(2, '0')}';
 }
 

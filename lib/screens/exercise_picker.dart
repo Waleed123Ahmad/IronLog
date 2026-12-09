@@ -5,6 +5,7 @@ import '../data/exercise_library.dart';
 import '../models.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../l10n/l10n.dart';
 
 /// Opens the exercise picker and returns the chosen exercise id.
 Future<String?> pickExercise(BuildContext context) => Navigator.of(context)
@@ -16,7 +17,7 @@ class ExercisePickerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Add exercise')),
+      appBar: AppBar(title: Text(t('Add exercise'))),
       body: ExerciseList(onSelect: (e) => Navigator.of(context).pop(e.id)),
     );
   }
@@ -43,22 +44,22 @@ class _ExerciseListState extends State<ExerciseList> {
     final words = _q.toLowerCase().split(' ').where((w) => w.isNotEmpty);
     final list = s.allExercises.where((e) {
       if (_muscle != null && e.muscle != _muscle) return false;
-      final n = e.name.toLowerCase();
+      final n = '${e.name} ${e.label}'.toLowerCase();
       return words.every(n.contains);
     }).toList()
       // Exercises you have done float to the top.
       ..sort((a, b) {
         final ua = used.contains(a.id) ? 0 : 1, ub = used.contains(b.id) ? 0 : 1;
-        return ua != ub ? ua - ub : a.name.compareTo(b.name);
+        return ua != ub ? ua - ub : a.label.compareTo(b.label);
       });
 
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 4),
           child: TextField(
-            decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.search), hintText: 'Search exercises'),
+            decoration: InputDecoration(
+                prefixIcon: Icon(Icons.search), hintText: t('Search exercises')),
             onChanged: (v) => setState(() => _q = v),
           ),
         ),
@@ -72,7 +73,7 @@ class _ExerciseListState extends State<ExerciseList> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: ChoiceChip(
-                    label: Text(m ?? 'All'),
+                    label: Text(t(m ?? 'All')),
                     selected: _muscle == m,
                     onSelected: (_) => setState(() => _muscle = m),
                   ),
@@ -87,7 +88,7 @@ class _ExerciseListState extends State<ExerciseList> {
               if (i == list.length) {
                 return ListTile(
                   leading: Icon(Icons.add_circle_outline, color: accent),
-                  title: Text(_q.trim().isEmpty ? 'Create custom exercise' : 'Create "${_q.trim()}"'),
+                  title: Text(_q.trim().isEmpty ? t('Create custom exercise') : t('Create "{0}"', [_q.trim()])),
                   onTap: () async {
                     final ex = await createExerciseDialog(context, _q.trim());
                     if (ex != null) widget.onSelect(ex);
@@ -96,8 +97,8 @@ class _ExerciseListState extends State<ExerciseList> {
               }
               final e = list[i];
               return ListTile(
-                title: Text(e.name),
-                subtitle: Text('${e.muscle} · ${e.equipment}${e.custom ? ' · custom' : ''}'),
+                title: Text(e.label),
+                subtitle: Text('${e.muscleLabel} · ${e.equipmentLabel}${e.custom ? t(' · custom') : ''}'),
                 leading: used.contains(e.id)
                     ? const Icon(Icons.history, color: Colors.white38)
                     : const Icon(Icons.fitness_center, color: Colors.white12),
@@ -120,33 +121,33 @@ Future<Exercise?> createExerciseDialog(BuildContext context, String initialName)
     context: context,
     builder: (c) => StatefulBuilder(
       builder: (c, setSt) => AlertDialog(
-        title: const Text('New exercise'),
+        title: Text(t('New exercise')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(controller: name, autofocus: true, decoration: const InputDecoration(labelText: 'Name')),
+            TextField(controller: name, autofocus: true, decoration: InputDecoration(labelText: t('Name'))),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
               initialValue: muscle,
-              decoration: const InputDecoration(labelText: 'Muscle group'),
-              items: [for (final m in muscleGroups) DropdownMenuItem(value: m, child: Text(m))],
+              decoration: InputDecoration(labelText: t('Muscle group')),
+              items: [for (final m in muscleGroups) DropdownMenuItem(value: m, child: Text(t(m)))],
               onChanged: (v) => setSt(() => muscle = v!),
             ),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
               initialValue: equipment,
-              decoration: const InputDecoration(labelText: 'Equipment'),
+              decoration: InputDecoration(labelText: t('Equipment')),
               items: [
                 for (final m in const ['Barbell', 'Dumbbell', 'Machine', 'Cable', 'Bodyweight', 'Kettlebell', 'Other'])
-                  DropdownMenuItem(value: m, child: Text(m))
+                  DropdownMenuItem(value: m, child: Text(t(m)))
               ],
               onChanged: (v) => setSt(() => equipment = v!),
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Create')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t('Cancel'))),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(t('Create'))),
         ],
       ),
     ),

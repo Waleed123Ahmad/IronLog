@@ -8,6 +8,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/signature.dart';
 import 'routine_editor_screen.dart';
+import '../l10n/l10n.dart';
 
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
@@ -17,12 +18,12 @@ class HistoryScreen extends StatelessWidget {
     final s = context.watch<AppState>();
     final items = s.history.reversed.toList();
     return Scaffold(
-      appBar: AppBar(title: const Text('History')),
+      appBar: AppBar(title: Text(t('History'))),
       body: items.isEmpty
-          ? const Center(
+          ? Center(
               child: Padding(
                 padding: EdgeInsets.all(32),
-                child: Text('Finished workouts show up here.\nYou can also import Strong or Hevy history from More.',
+                child: Text(t('Finished workouts show up here.\nYou can also import Strong or Hevy history from More.'),
                     textAlign: TextAlign.center, style: TextStyle(color: Colors.white60)),
               ),
             )
@@ -36,8 +37,8 @@ class HistoryScreen extends StatelessWidget {
                   children: [
                     if (showMonth)
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-                        child: Text(DateFormat.yMMMM().format(w.start).toUpperCase(),
+                        padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 4),
+                        child: Text(upper(DateFormat.yMMMM().format(w.start)),
                             style: TextStyle(color: accent, fontWeight: FontWeight.w800, letterSpacing: 1)),
                       ),
                     _WorkoutTile(workout: w),
@@ -77,14 +78,13 @@ class _WorkoutTile extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                '${fmtDuration(w.duration)} · ${fmtVolume(w.volume, s.unit)} · ${w.doneSetCount} sets'
-                '${prs > 0 ? ' · ↑ $prs' : ''}',
+                '${fmtDuration(w.duration)} · ${fmtVolume(w.volume, s.unit)} · ${tn(w.doneSetCount, '{0} set', '{0} sets')}${prs > 0 ? ' · ↑ $prs' : ''}',
                 style: const TextStyle(color: Colors.white70),
               ),
               const SizedBox(height: 6),
               for (final e in w.exercises.take(5))
                 Text(
-                  '${e.sets.length} × ${s.exercise(e.exerciseId).name}',
+                  '${e.sets.length} × ${s.exercise(e.exerciseId).label}',
                   style: const TextStyle(color: Colors.white54, fontSize: 13),
                 ),
               if (w.exercises.length > 5)
@@ -120,11 +120,11 @@ class WorkoutDetailScreen extends StatelessWidget {
                 final ok = await showDialog<bool>(
                   context: context,
                   builder: (c) => AlertDialog(
-                    title: const Text('Delete workout?'),
-                    content: const Text('This removes it from your history and charts.'),
+                    title: Text(t('Delete workout?')),
+                    content: Text(t('This removes it from your history and charts.')),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-                      FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Delete')),
+                      TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t('Cancel'))),
+                      FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(t('Delete'))),
                     ],
                   ),
                 );
@@ -134,9 +134,9 @@ class WorkoutDetailScreen extends StatelessWidget {
                 }
               }
             },
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'routine', child: Text('Save as routine')),
-              PopupMenuItem(value: 'delete', child: Text('Delete workout')),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'routine', child: Text(t('Save as routine'))),
+              PopupMenuItem(value: 'delete', child: Text(t('Delete workout'))),
             ],
           ),
         ],
@@ -145,7 +145,7 @@ class WorkoutDetailScreen extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         children: [
           Text(DateFormat.yMMMMEEEEd().add_jm().format(w.start), style: const TextStyle(color: Colors.white60)),
-          Text('${fmtDuration(w.duration)} · ${fmtVolume(w.volume, s.unit)} · ${w.doneSetCount} sets',
+          Text('${fmtDuration(w.duration)} · ${fmtVolume(w.volume, s.unit)} · ${tn(w.doneSetCount, '{0} set', '{0} sets')}',
               style: const TextStyle(color: Colors.white70)),
           if (w.note != null) ...[
             const SizedBox(height: 10),
@@ -159,9 +159,9 @@ class WorkoutDetailScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(s.exercise(e.exerciseId).name,
+                    Text(s.exercise(e.exerciseId).label,
                         style: display(17, color: accent)),
-                    if (e.group != null) const MonoLabel('Superset', color: Palette.mint),
+                    if (e.group != null) MonoLabel(t('Superset'), color: Palette.mint),
                     const SizedBox(height: 6),
                     for (var i = 0, n = 0; i < e.sets.length; i++)
                       Padding(

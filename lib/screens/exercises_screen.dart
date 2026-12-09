@@ -10,6 +10,7 @@ import 'pro_screen.dart';
 import '../widgets/signature.dart';
 import 'exercise_detail_screen.dart';
 import 'exercise_picker.dart';
+import '../l10n/l10n.dart';
 
 /// "Progress" tab: every exercise, with your best estimated max beside the
 /// ones you have trained.
@@ -20,9 +21,9 @@ class ExercisesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.watch<AppState>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Progress'), actions: [
+      appBar: AppBar(title: Text(t('Progress')), actions: [
         IconButton(
-          tooltip: 'Muscle map',
+          tooltip: t('Muscle map'),
           icon: const Icon(Icons.grid_view_rounded),
           onPressed: () async {
             if (!await requirePro(context, ProFeature.muscles) || !context.mounted) return;
@@ -42,7 +43,7 @@ class ExercisesScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(fmtEst(r.bestE1rm, s.unit), style: display(15)),
-              const MonoLabel('Est. max', size: 9),
+              MonoLabel(t('Est. max'), size: 9),
             ],
           );
         },

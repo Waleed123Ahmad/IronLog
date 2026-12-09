@@ -8,6 +8,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/signature.dart';
 import 'pro_screen.dart';
+import '../l10n/l10n.dart';
 
 enum _Metric { e1rm, top, volume }
 
@@ -40,26 +41,26 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         };
 
     return Scaffold(
-      appBar: AppBar(title: Text(ex.name, style: display(22))),
+      appBar: AppBar(title: Text(ex.label, style: display(22))),
       body: all.isEmpty
           ? Center(
               child: Padding(
                 padding: const EdgeInsets.all(32),
-                child: Text('Log ${ex.name} once and your progress shows up here.',
+                child: Text(t('Log {0} once and your progress shows up here.', [ex.label]),
                     textAlign: TextAlign.center, style: const TextStyle(color: Palette.mute)),
               ),
             )
           : ListView(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
+              padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 24),
               children: [
-                MonoLabel('${ex.muscle} · ${ex.equipment}'),
+                MonoLabel('${ex.muscleLabel} · ${ex.equipmentLabel}'),
                 const SizedBox(height: 12),
                 SegmentedButton<_Metric>(
                   showSelectedIcon: false,
-                  segments: const [
-                    ButtonSegment(value: _Metric.e1rm, label: Text('Est. max')),
-                    ButtonSegment(value: _Metric.top, label: Text('Top set')),
-                    ButtonSegment(value: _Metric.volume, label: Text('Volume')),
+                  segments: [
+                    ButtonSegment(value: _Metric.e1rm, label: Text(t('Est. max'))),
+                    ButtonSegment(value: _Metric.top, label: Text(t('Top set'))),
+                    ButtonSegment(value: _Metric.volume, label: Text(t('Volume'))),
                   ],
                   selected: {_metric},
                   onSelectionChanged: (v) => setState(() => _metric = v.first),
@@ -68,7 +69,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                 Wrap(
                   spacing: 6,
                   children: [
-                    for (final (d, l) in const [(30, '1M'), (90, '3M'), (180, '6M'), (365, '1Y'), (0, 'All')])
+                    for (final (d, l) in [(30, t('1M')), (90, t('3M')), (180, t('6M')), (365, t('1Y')), (0, t('All'))])
                       ChoiceChip(
                         label: Row(mainAxisSize: MainAxisSize.min, children: [
                           Text(l),
@@ -90,10 +91,10 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(color: Palette.card, borderRadius: BorderRadius.circular(24)),
                   child: sessions.isEmpty
-                      ? const SizedBox(
+                      ? SizedBox(
                           height: 120,
                           child: Center(
-                              child: Text('No sessions in this range.', style: TextStyle(color: Palette.mute))))
+                              child: Text(t('No sessions in this range.'), style: TextStyle(color: Palette.mute))))
                       : TickChart(
                           points: [
                             // An empty-bar session (sets ticked at 0 kg) isn't a strength result,
@@ -105,7 +106,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                         ),
                 ),
                 const SizedBox(height: 18),
-                const MonoLabel('Personal records', size: 11),
+                MonoLabel(t('Personal records'), size: 11),
                 const SizedBox(height: 8),
                 GridView.count(
                   crossAxisCount: 2,
@@ -115,14 +116,14 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                   crossAxisSpacing: 8,
                   childAspectRatio: 2.2,
                   children: [
-                    _RecordTile('Est. max', fmtEst(rec.bestE1rm, u)),
-                    _RecordTile('Heaviest', fmtWeight(rec.heaviest, u)),
-                    _RecordTile('Best session', fmtVolume(rec.bestSessionVolume, u)),
-                    _RecordTile('Most reps', '${rec.mostReps}'),
+                    _RecordTile(t('Est. max'), fmtEst(rec.bestE1rm, u)),
+                    _RecordTile(t('Heaviest'), fmtWeight(rec.heaviest, u)),
+                    _RecordTile(t('Best session'), fmtVolume(rec.bestSessionVolume, u)),
+                    _RecordTile(t('Most reps'), '${rec.mostReps}'),
                   ],
                 ),
                 const SizedBox(height: 18),
-                const MonoLabel('History', size: 11),
+                MonoLabel(t('History'), size: 11),
                 const SizedBox(height: 4),
                 for (final x in all.reversed)
                   Container(

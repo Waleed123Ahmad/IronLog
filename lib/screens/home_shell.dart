@@ -4,6 +4,7 @@ import 'exercises_screen.dart';
 import 'history_screen.dart';
 import 'more_screen.dart';
 import 'today_screen.dart';
+import '../l10n/l10n.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -30,11 +31,11 @@ class _HomeShellState extends State<HomeShell> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.fitness_center), label: 'Workout'),
-          NavigationDestination(icon: Icon(Icons.history), label: 'History'),
-          NavigationDestination(icon: Icon(Icons.show_chart), label: 'Progress'),
-          NavigationDestination(icon: Icon(Icons.more_horiz), label: 'More'),
+        destinations: [
+          NavigationDestination(icon: Icon(Icons.fitness_center), label: t('Workout')),
+          NavigationDestination(icon: Icon(Icons.history), label: t('History')),
+          NavigationDestination(icon: Icon(Icons.show_chart), label: t('Progress')),
+          NavigationDestination(icon: Icon(Icons.more_horiz), label: t('More')),
         ],
       ),
     );

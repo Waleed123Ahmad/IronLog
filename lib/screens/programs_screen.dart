@@ -6,6 +6,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/signature.dart';
 import 'pro_screen.dart';
+import '../l10n/l10n.dart';
 
 /// Built-in programs whose weights progress automatically.
 class ProgramsScreen extends StatelessWidget {
@@ -15,15 +16,14 @@ class ProgramsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.read<AppState>();
     return Scaffold(
-      appBar: AppBar(title: Text('Programs', style: display(24))),
+      appBar: AppBar(title: Text(t('Programs'), style: display(24))),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 24),
         children: [
-          const Padding(
-            padding: EdgeInsets.fromLTRB(6, 0, 6, 12),
+          Padding(
+            padding: EdgeInsetsDirectional.fromSTEB(6, 0, 6, 12),
             child: Text(
-              'Follow a proven plan and IronLog sets your next weights for you. '
-              'Starting weights come from your history when you have it.',
+              t('Follow a proven plan and IronLog sets your next weights for you. Starting weights come from your history when you have it.'),
               style: TextStyle(color: Palette.mute, height: 1.4),
             ),
           ),
@@ -37,7 +37,7 @@ class ProgramsScreen extends StatelessWidget {
                 children: [
                   Text(p.name, style: display(20)),
                   const SizedBox(height: 4),
-                  MonoLabel('${p.build().length} workouts · auto ↑', color: Palette.mint),
+                  MonoLabel(t('{0} workouts · auto ↑', [p.build().length]), color: Palette.mint),
                   const SizedBox(height: 8),
                   Text(p.description, style: const TextStyle(color: Palette.mute, height: 1.4)),
                   const SizedBox(height: 10),
@@ -45,7 +45,7 @@ class ProgramsScreen extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 6),
                       child: Text(
-                        '${r.name}: ${r.exercises.map((e) => '${s.exercise(e.exerciseId).name.replaceAll(RegExp(r' \(.*\)$'), '')} ${e.sets}×${e.reps}').join(', ')}',
+                        '${r.name}: ${r.exercises.map((e) => '${s.exercise(e.exerciseId).label.replaceAll(RegExp(r' \(.*\)$'), '')} ${e.sets}×${e.reps}').join(', ')}',
                         style: const TextStyle(fontSize: 13),
                       ),
                     ),
@@ -57,10 +57,10 @@ class ProgramsScreen extends StatelessWidget {
                         if (!await requirePro(context, ProFeature.programs) || !context.mounted) return;
                         final created = context.read<AppState>().addProgram(p);
                         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                            content: Text('Added ${created.length} routines. ${created.first.name} is up first.')));
+                            content: Text(t('Added {0} routines. {1} is up first.', [created.length, created.first.name]))));
                         Navigator.of(context).pop();
                       },
-                      child: const Text('Add to my routines'),
+                      child: Text(t('Add to my routines')),
                     ),
                   ),
                 ],

@@ -13,6 +13,7 @@ import 'exercise_detail_screen.dart';
 import 'programs_screen.dart';
 import 'routine_editor_screen.dart';
 import 'workout_screen.dart';
+import '../l10n/l10n.dart';
 
 /// ISO 8601 week number (weeks start Monday; week 1 holds the first Thursday).
 int isoWeek(DateTime d) {
@@ -46,21 +47,21 @@ class TodayScreen extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 110),
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(18, 18, 18, 0),
+              padding: const EdgeInsetsDirectional.fromSTEB(18, 18, 18, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  MonoLabel('${DateFormat('EEE dd.MM').format(now)} · WK $week'),
+                  MonoLabel(t('{0} · WK {1}', [DateFormat('EEE dd.MM').format(now), week])),
                   const SizedBox(height: 6),
                   if (s.active != null) ...[
                     Text(s.active!.name, style: display(34)),
-                    Text('in progress.', style: display(34, color: Palette.lime)),
+                    Text(t('in progress.'), style: display(34, color: Palette.lime)),
                   ] else if (today != null) ...[
                     Text(today.name, style: display(34)),
-                    Text('is next.', style: display(34, color: Palette.lime)),
+                    Text(t('is next.'), style: display(34, color: Palette.lime)),
                   ] else ...[
-                    Text('Ready when', style: display(34)),
-                    Text('you are.', style: display(34, color: Palette.lime)),
+                    Text(t('Ready when'), style: display(34)),
+                    Text(t('you are.'), style: display(34, color: Palette.lime)),
                   ],
                 ],
               ),
@@ -69,18 +70,18 @@ class TodayScreen extends StatelessWidget {
             const _StatsRow(),
             const _HeadlineChart(),
             Padding(
-              padding: const EdgeInsets.fromLTRB(18, 22, 8, 6),
+              padding: const EdgeInsetsDirectional.fromSTEB(18, 22, 8, 6),
               child: Row(
                 children: [
-                  const MonoLabel('Routines', size: 11),
+                  MonoLabel(t('Routines'), size: 11),
                   const Spacer(),
                   TextButton(
                     onPressed: () => Navigator.of(context)
                         .push(MaterialPageRoute(builder: (_) => const ProgramsScreen())),
-                    child: const Text('Programs'),
+                    child: Text(t('Programs')),
                   ),
                   IconButton(
-                    tooltip: 'New routine',
+                    tooltip: t('New routine'),
                     onPressed: () => Navigator.of(context)
                         .push(MaterialPageRoute(builder: (_) => const RoutineEditorScreen())),
                     icon: Icon(Icons.add, color: Palette.lime),
@@ -91,7 +92,7 @@ class TodayScreen extends StatelessWidget {
             if (s.routines.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 18),
-                child: Text('Create a routine or add a program to get a plan for each day.',
+                child: Text(t('Create a routine or add a program to get a plan for each day.'),
                     style: TextStyle(color: Palette.mute)),
               ),
             ReorderableListView(
@@ -110,11 +111,11 @@ class TodayScreen extends StatelessWidget {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 0),
               child: OutlinedButton.icon(
                 onPressed: s.active == null ? () => start(context) : null,
                 icon: const Icon(Icons.add),
-                label: const Text('Empty workout'),
+                label: Text(t('Empty workout')),
               ),
             ),
           ],
@@ -132,15 +133,15 @@ class TodayScreen extends StatelessWidget {
               children: [
                 Text(
                   s.active != null
-                      ? 'Resume ${s.active!.name}'
+                      ? t('Resume {0}', [s.active!.name])
                       : today != null
-                          ? 'Start ${today.name}'
-                          : 'Start workout',
+                          ? t('Start {0}', [today.name])
+                          : t('Start workout'),
                   style: display(19, color: Palette.bg),
                 ),
                 const Spacer(),
                 if (s.active == null && today != null)
-                  Text('${today.exercises.length} lifts →',
+                  Text(tn(today.exercises.length, '{0} lift →', '{0} lifts →'),
                       style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
                 if (s.active != null) const Icon(Icons.arrow_forward),
               ],
@@ -172,10 +173,10 @@ class _StatsRow extends StatelessWidget {
                 decoration: BoxDecoration(color: Palette.card, borderRadius: BorderRadius.circular(24)),
                 child: Column(
                   children: [
-                    PlateRing(progress: goal == 0 ? 0 : done / goal, size: 104, label: 'WEEK'),
+                    PlateRing(progress: goal == 0 ? 0 : done / goal, size: 104, label: t('WEEK')),
                     const SizedBox(height: 8),
-                    Text('$done of $goal', style: display(20)),
-                    Text('sessions', style: TextStyle(fontSize: 12, color: Palette.mute)),
+                    Text(t('{0} of {1}', [done, goal]), style: display(20)),
+                    Text(t('sessions'), style: TextStyle(fontSize: 12, color: Palette.mute)),
                   ],
                 ),
               ),
@@ -186,17 +187,17 @@ class _StatsRow extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _Tile(
-                      label: 'Records',
+                      label: t('Records'),
                       value: '${s.recordsThisMonth}',
-                      foot: 'this month',
+                      foot: t('this month'),
                       footColor: Palette.mint,
                     ),
                   ),
                   const SizedBox(height: 10),
                   Expanded(
                     child: _Tile(
-                      label: 'Streak',
-                      value: '${s.streakWeeks} wk${s.streakWeeks == 1 ? '' : 's'}',
+                      label: t('Streak'),
+                      value: tn(s.streakWeeks, '{0} wk', '{0} wks'),
                       lime: true,
                     ),
                   ),
@@ -259,7 +260,7 @@ class _HeadlineChart extends StatelessWidget {
     final before = recordsOf(sessions.where((x) => x.date.isBefore(monthAgo))).bestE1rm;
     final gain = before > 0 ? current - before : 0.0;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 12, 0),
       child: Material(
         color: Palette.card,
         borderRadius: BorderRadius.circular(24),
@@ -275,18 +276,18 @@ class _HeadlineChart extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Text('${s.exercise(id).name} · est. max',
+                      child: Text(t('{0} · est. max', [s.exercise(id).label]),
                           style: TextStyle(fontSize: 12, color: Palette.mute), overflow: TextOverflow.ellipsis),
                     ),
-                    const MonoLabel('3 mo'),
+                    MonoLabel(t('3 mo')),
                   ],
                 ),
                 const SizedBox(height: 2),
                 Stack(
                   children: [
                     if (before > 0)
-                      Positioned(
-                        right: 0,
+                      PositionedDirectional(
+                        end: 0,
                         top: -4,
                         child: Text(fmtEst(before, s.unit, withUnit: false),
                             style: ghostStyle(46, Palette.ghost)),
@@ -331,7 +332,7 @@ class _RoutineTile extends StatelessWidget {
         onTap: () => Navigator.of(context)
             .push(MaterialPageRoute(builder: (_) => RoutineEditorScreen(routine: routine))),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(6, 12, 10, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(6, 12, 10, 12),
           child: Row(
             children: [
               ReorderableDragStartListener(
@@ -350,24 +351,23 @@ class _RoutineTile extends StatelessWidget {
                         Flexible(child: Text(routine.name, style: display(18), overflow: TextOverflow.ellipsis)),
                         if (isNext) ...[
                           const SizedBox(width: 8),
-                          MonoLabel('Next', color: Palette.lime),
+                          MonoLabel(t('Next'), color: Palette.lime),
                         ],
                         if (routine.autoProgress) ...[
                           const SizedBox(width: 8),
-                          const MonoLabel('Auto ↑', color: Palette.mint),
+                          MonoLabel(t('Auto ↑'), color: Palette.mint),
                         ],
                       ],
                     ),
                     const SizedBox(height: 3),
                     MonoLabel(
-                      '${routine.exercises.length} lifts'
-                      '${last != null ? ' · last ${DateFormat('d MMM').format(last.start)}' : ''}',
+                      '${tn(routine.exercises.length, '{0} lift', '{0} lifts')}${last != null ? t(' · last {0}', [DateFormat('d MMM').format(last.start)]) : ''}',
                     ),
                   ],
                 ),
               ),
               IconButton(
-                tooltip: 'Start ${routine.name}',
+                tooltip: t('Start {0}', [routine.name]),
                 onPressed: s.active == null ? () => TodayScreen.start(context, routine) : null,
                 icon: Icon(Icons.play_arrow_rounded, color: Palette.lime, size: 30),
               ),

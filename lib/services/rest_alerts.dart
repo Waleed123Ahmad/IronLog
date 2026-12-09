@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart' show Color;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
+import '../l10n/l10n.dart';
 
 const _actionPort = 'ironlog_rest_actions';
 const _alertId = 1, _liveId = 2;
@@ -135,13 +136,13 @@ class RestAlerts {
       await _plugin.zonedSchedule(
         id: _alertId,
         scheduledDate: tz.TZDateTime.now(tz.UTC).add(after),
-        title: 'Rest over',
+        title: t('Rest over'),
         body: body,
-        notificationDetails: const NotificationDetails(
+        notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             'rest_timer',
-            'Rest timer',
-            channelDescription: 'Tells you when your rest between sets is over',
+            t('Rest timer'),
+            channelDescription: t('Tells you when your rest between sets is over'),
             importance: Importance.max,
             priority: Priority.high,
             category: AndroidNotificationCategory.alarm,
@@ -172,13 +173,13 @@ class RestAlerts {
     final ends = DateTime.now().add(after);
     await _plugin.show(
       id: _liveId,
-      title: 'Resting',
+      title: t('Resting'),
       body: body,
       notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           'rest_live',
-          'Rest countdown',
-          channelDescription: 'Live rest countdown with quick buttons, on the lock screen',
+          t('Rest countdown'),
+          channelDescription: t('Live rest countdown with quick buttons, on the lock screen'),
           importance: Importance.defaultImportance,
           priority: Priority.defaultPriority,
           playSound: false,
@@ -197,10 +198,10 @@ class RestAlerts {
           usesChronometer: true,
           chronometerCountDown: true,
           timeoutAfter: after.inMilliseconds,
-          actions: const [
-            AndroidNotificationAction('minus', '−15 s', cancelNotification: false),
-            AndroidNotificationAction('plus', '+15 s', cancelNotification: false),
-            AndroidNotificationAction('skip', 'Skip', cancelNotification: true),
+          actions: [
+            AndroidNotificationAction('minus', t('−15 s'), cancelNotification: false),
+            AndroidNotificationAction('plus', t('+15 s'), cancelNotification: false),
+            AndroidNotificationAction('skip', t('Skip'), cancelNotification: true),
           ],
         ),
       ),

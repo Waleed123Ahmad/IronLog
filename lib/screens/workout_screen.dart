@@ -16,6 +16,7 @@ import '../widgets/signature.dart';
 import 'exercise_picker.dart';
 import 'pro_screen.dart';
 import 'summary_screen.dart';
+import '../l10n/l10n.dart';
 
 String _two(int n) => n.toString().padLeft(2, '0');
 
@@ -34,7 +35,7 @@ class WorkoutScreen extends StatelessWidget {
       title: Text(title, style: display(22)),
       content: Text(body),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep going')),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t('Keep going'))),
         FilledButton(
           style: danger ? FilledButton.styleFrom(backgroundColor: Palette.danger) : null,
           onPressed: () => Navigator.pop(c, true),
@@ -51,9 +52,9 @@ class WorkoutScreen extends StatelessWidget {
     if (w.doneSetCount == 0) {
       final discard = await _confirm(
         context,
-        'No sets logged',
-        'Tick at least one working set to save this workout. Discard it?',
-        'Discard',
+        t('No sets logged'),
+        t('Tick at least one working set to save this workout. Discard it?'),
+        t('Discard'),
         danger: true,
       );
       if (discard == true && context.mounted) {
@@ -65,11 +66,10 @@ class WorkoutScreen extends StatelessWidget {
     if (open > 0 || w.looksForgotten) {
       final notes = [
         if (w.looksForgotten)
-          'It ends at ${TimeOfDay.fromDateTime(w.lastSetAt!.add(const Duration(minutes: 3))).format(context)}, '
-              'just after your last set.',
-        if (open > 0) '$open unticked set${open == 1 ? '' : 's'} won\'t be saved.',
+          t('It ends at {0}, just after your last set.', [TimeOfDay.fromDateTime(w.lastSetAt!.add(const Duration(minutes: 3))).format(context)]),
+        if (open > 0) tn(open, "{0} unticked set won't be saved.", "{0} unticked sets won't be saved."),
       ];
-      final ok = await _confirm(context, 'Finish workout?', notes.join(' '), 'Finish');
+      final ok = await _confirm(context, t('Finish workout?'), notes.join(' '), t('Finish'));
       if (ok != true || !context.mounted) return;
     }
     final summary = s.finishWorkout();
@@ -79,9 +79,9 @@ class WorkoutScreen extends StatelessWidget {
   Future<void> _discard(BuildContext context) async {
     final ok = await _confirm(
       context,
-      'Discard workout?',
-      'Everything logged in this workout will be lost.',
-      'Discard',
+      t('Discard workout?'),
+      t('Everything logged in this workout will be lost.'),
+      t('Discard'),
       danger: true,
     );
     if (ok == true && context.mounted) {
@@ -109,7 +109,7 @@ class WorkoutScreen extends StatelessWidget {
               Row(
                 children: [
                   _Elapsed(start: w.start),
-                  Text('  ·  ${_two(w.loggedSetCount)}/${_two(total)} SETS', style: mono(10)),
+                  Text('  ·  ${t('{0}/{1} SETS', [_two(w.loggedSetCount), _two(total)])}', style: mono(10)),
                 ],
               ),
             ],
@@ -120,25 +120,25 @@ class WorkoutScreen extends StatelessWidget {
               onSelected: (v) async {
                 if (v == 'discard') _discard(context);
                 if (v == 'note') {
-                  final t = await editNote(
+                  final text = await editNote(
                     context,
-                    'Workout note',
+                    t('Workout note'),
                     w.note ?? '',
-                    hint: 'Slept badly, gym was packed, felt strong...',
+                    hint: t('Slept badly, gym was packed, felt strong...'),
                   );
-                  if (t != null && context.mounted) context.read<AppState>().setWorkoutNote(w, t);
+                  if (text != null && context.mounted) context.read<AppState>().setWorkoutNote(w, text);
                 }
               },
               itemBuilder: (_) => [
                 PopupMenuItem(
                   value: 'note',
-                  child: Text(w.note == null ? 'Add workout note' : 'Edit workout note'),
+                  child: Text(w.note == null ? t('Add workout note') : t('Edit workout note')),
                 ),
-                const PopupMenuItem(value: 'discard', child: Text('Discard workout')),
+                PopupMenuItem(value: 'discard', child: Text(t('Discard workout'))),
               ],
             ),
             Padding(
-              padding: const EdgeInsets.only(right: 12),
+              padding: const EdgeInsetsDirectional.only(end: 12),
               child: OutlinedButton(
                 style: OutlinedButton.styleFrom(
                   foregroundColor: Palette.lime,
@@ -147,7 +147,7 @@ class WorkoutScreen extends StatelessWidget {
                   shape: const StadiumBorder(),
                 ),
                 onPressed: () => _finish(context),
-                child: const Text('Finish'),
+                child: Text(t('Finish')),
               ),
             ),
           ],
@@ -155,12 +155,12 @@ class WorkoutScreen extends StatelessWidget {
         body: Stack(
           children: [
             ListView.builder(
-              padding: const EdgeInsets.fromLTRB(6, 0, 0, 130),
+              padding: const EdgeInsetsDirectional.fromSTEB(6, 0, 0, 130),
               itemCount: w.exercises.length + 1,
               itemBuilder: (context, i) {
                 if (i == w.exercises.length) {
                   return Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                    padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 0),
                     child: OutlinedButton.icon(
                       onPressed: () async {
                         final id = await pickExercise(context);
@@ -169,7 +169,7 @@ class WorkoutScreen extends StatelessWidget {
                         }
                       },
                       icon: const Icon(Icons.add),
-                      label: const Text('Add exercise'),
+                      label: Text(t('Add exercise')),
                     ),
                   );
                 }
@@ -182,7 +182,7 @@ class WorkoutScreen extends StatelessWidget {
                     final g = w.exercises[k].group;
                     if (g != null && (k == 0 || w.exercises[k - 1].group != g)) letter++;
                   }
-                  superset = 'Superset ${String.fromCharCode(65 + letter % 26)} · ${i - a + 1}/${b - a}';
+                  superset = t('Superset {0} · {1}/{2}', [String.fromCharCode(65 + letter % 26), i - a + 1, b - a]);
                 }
                 return _ExerciseCard(
                   key: ObjectKey(w.exercises[i]),
@@ -192,7 +192,7 @@ class WorkoutScreen extends StatelessWidget {
                 );
               },
             ),
-            if (s.restEndsAt != null) const Positioned(left: 0, top: 0, bottom: 0, child: _EdgeTimer()),
+            if (s.restEndsAt != null) const PositionedDirectional(start: 0, top: 0, bottom: 0, child: _EdgeTimer()),
           ],
         ),
         bottomNavigationBar: s.restEndsAt == null ? null : const _RestBar(),
@@ -320,8 +320,8 @@ class _RestBar extends StatelessWidget {
     final s = context.watch<AppState>();
     return SafeArea(
       child: Container(
-        margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-        padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
+        margin: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 10),
         decoration: BoxDecoration(
           color: Palette.card,
           borderRadius: BorderRadius.circular(22),
@@ -339,7 +339,7 @@ class _RestBar extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const MonoLabel('Rest'),
+                    MonoLabel(t('Rest')),
                     Text(fmtDuration(Duration(seconds: r.secs)), style: display(28)),
                   ],
                 ),
@@ -352,7 +352,7 @@ class _RestBar extends StatelessWidget {
                   onPressed: () => s.adjustRest(15),
                   child: Text('+15', style: mono(12, color: Palette.mute)),
                 ),
-                TextButton(onPressed: s.skipRest, child: const Text('Skip')),
+                TextButton(onPressed: s.skipRest, child: Text(t('Skip'))),
               ],
             );
           },
@@ -393,13 +393,13 @@ class _ExerciseCard extends StatelessWidget {
         : records.map((x) => e1rm(x.weight, x.reps)).reduce((a, b) => a > b ? a : b);
 
     final card = Card(
-      margin: EdgeInsets.fromLTRB(12, 5, 12, linkedBelow ? 0 : 5),
+      margin: EdgeInsetsDirectional.fromSTEB(12, 5, 12, linkedBelow ? 0 : 5),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24),
         side: superset == null ? BorderSide.none : BorderSide(color: Palette.limeGhost, width: 1.5),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 12, 8, 6),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 8, 6),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -407,7 +407,7 @@ class _ExerciseCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(child: Text(ex.name, style: display(20))),
+                Expanded(child: Text(ex.label, style: display(20))),
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
@@ -431,21 +431,21 @@ class _ExerciseCard extends StatelessWidget {
                             SnackBar(
                               content: Text(
                                 n == 0
-                                    ? 'Set a working weight first, then add warm-ups.'
-                                    : 'Added $n warm-up set${n == 1 ? '' : 's'}.',
+                                    ? t('Set a working weight first, then add warm-ups.')
+                                    : tn(n, 'Added {0} warm-up set.', 'Added {0} warm-up sets.'),
                               ),
                             ),
                           );
                         }
                       }
                       if (v == 'note' && context.mounted) {
-                        final t = await editNote(
+                        final text = await editNote(
                           context,
-                          ex.name,
+                          ex.label,
                           note ?? '',
-                          hint: 'Seat at 4, grip just outside the rings...',
+                          hint: t('Seat at 4, grip just outside the rings...'),
                         );
-                        if (t != null) st.setExerciseNote(we.exerciseId, t);
+                        if (text != null) st.setExerciseNote(we.exerciseId, text);
                       }
                       if (v == 'superset') st.supersetWithNext(exIndex);
                       if (v == 'unsuperset') st.leaveSuperset(exIndex);
@@ -458,17 +458,17 @@ class _ExerciseCard extends StatelessWidget {
                       }
                     },
                     itemBuilder: (_) => [
-                      const PopupMenuItem(value: 'warmup', child: Text('Add warm-up sets')),
-                      PopupMenuItem(value: 'note', child: Text(note == null ? 'Add note' : 'Edit note')),
+                      PopupMenuItem(value: 'warmup', child: Text(t('Add warm-up sets'))),
+                      PopupMenuItem(value: 'note', child: Text(note == null ? t('Add note') : t('Edit note'))),
                       if (hasNext && !joinedNext)
-                        const PopupMenuItem(value: 'superset', child: Text('Superset with next exercise')),
+                        PopupMenuItem(value: 'superset', child: Text(t('Superset with next exercise'))),
                       if (we.group != null)
-                        const PopupMenuItem(value: 'unsuperset', child: Text('Remove from superset')),
+                        PopupMenuItem(value: 'unsuperset', child: Text(t('Remove from superset'))),
                       PopupMenuItem(
                         value: 'rest',
-                        child: Text('Rest timer · ${fmtDuration(Duration(seconds: we.restSec))}'),
+                        child: Text(t('Rest timer · {0}', [fmtDuration(Duration(seconds: we.restSec))])),
                       ),
-                      const PopupMenuItem(value: 'remove', child: Text('Remove exercise')),
+                      PopupMenuItem(value: 'remove', child: Text(t('Remove exercise'))),
                     ],
                   ),
                 ),
@@ -478,13 +478,13 @@ class _ExerciseCard extends StatelessWidget {
               InkWell(
                 borderRadius: BorderRadius.circular(8),
                 onTap: () async {
-                  final t = await editNote(context, ex.name, note, hint: '');
-                  if (t != null && context.mounted) {
-                    context.read<AppState>().setExerciseNote(we.exerciseId, t);
+                  final text = await editNote(context, ex.label, note, hint: '');
+                  if (text != null && context.mounted) {
+                    context.read<AppState>().setExerciseNote(we.exerciseId, text);
                   }
                 },
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 2, bottom: 4, right: 8),
+                  padding: const EdgeInsetsDirectional.only(top: 2, bottom: 4, end: 8),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -506,15 +506,15 @@ class _ExerciseCard extends StatelessWidget {
             const SizedBox(height: 4),
             if (programmed)
               MonoLabel(
-                'Program · ${re!.sets}×${re.reps} @ ${fmtWeight(re.workingWeight!, s.unit)}',
+                t('Program · {0}×{1} @ {2}', [re!.sets, re.reps, fmtWeight(re.workingWeight!, s.unit)]),
                 color: Palette.mint,
               ),
             if (last != null)
               MonoLabel(
-                'Last · ${last.sets.map((x) => '${fmtWeight(x.weight, s.unit, withUnit: false)}×${x.reps}').join(' · ')}',
+                t('Last · {0}', [last.sets.map((x) => '${fmtWeight(x.weight, s.unit, withUnit: false)}×${x.reps}').join(' · ')]),
               )
             else
-              const MonoLabel('First time · no history yet'),
+              MonoLabel(t('First time · no history yet')),
             const SizedBox(height: 10),
             if (we.sets.isNotEmpty) _SetHeader(unit: s.unit),
             for (var i = 0, n = 0; i < we.sets.length; i++)
@@ -531,7 +531,7 @@ class _ExerciseCard extends StatelessWidget {
                     : last.sets[n - 1 < last.sets.length ? n - 1 : last.sets.length - 1],
               ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(0, 8, 6, 0),
+              padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 6, 0),
               child: SegmentBar(done: done, total: working.length),
             ),
             Row(
@@ -539,7 +539,7 @@ class _ExerciseCard extends StatelessWidget {
                 if (bestRecord != null)
                   Expanded(
                     child: Text(
-                      '↑ RECORD · EST. MAX ${fmtEst(bestRecord, s.unit, withUnit: false)}',
+                      t('↑ RECORD · EST. MAX {0}', [fmtEst(bestRecord, s.unit, withUnit: false)]),
                       style: mono(10, color: Palette.mint),
                     ),
                   )
@@ -548,7 +548,7 @@ class _ExerciseCard extends StatelessWidget {
                 TextButton.icon(
                   onPressed: () => context.read<AppState>().addSet(exIndex),
                   icon: const Icon(Icons.add, size: 16),
-                  label: const Text('Set'),
+                  label: Text(t('Set')),
                 ),
               ],
             ),
@@ -586,10 +586,10 @@ Future<String?> editNote(BuildContext context, String title, String initial, {St
         if (initial.isNotEmpty)
           TextButton(
             onPressed: () => Navigator.pop(ctx, ''),
-            child: const Text('Delete', style: TextStyle(color: Palette.danger)),
+            child: Text(t('Delete'), style: TextStyle(color: Palette.danger)),
           ),
-        TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-        FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: const Text('Save')),
+        TextButton(onPressed: () => Navigator.pop(ctx), child: Text(t('Cancel'))),
+        FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: Text(t('Save'))),
       ],
     ),
   );
@@ -605,12 +605,12 @@ Future<void> _setOptions(BuildContext context, int exIndex, int setIndex) => sho
         if (sets == null || setIndex >= sets.length) return const SizedBox.shrink();
         final set = sets[setIndex];
         return Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 12),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const MonoLabel('Kind of set', size: 11),
+              MonoLabel(t('Kind of set'), size: 11),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -626,15 +626,15 @@ Future<void> _setOptions(BuildContext context, int exIndex, int setIndex) => sho
               ),
               const SizedBox(height: 6),
               Text(switch (set.type) {
-                SetType.warmup => 'Warm-ups never count towards records, volume or progression.',
-                SetType.drop => 'A lighter set straight after the one before.',
-                SetType.failure => 'Taken until no more reps were possible.',
-                SetType.normal => 'Counts towards records, volume and progression.',
+                SetType.warmup => t('Warm-ups never count towards records, volume or progression.'),
+                SetType.drop => t('A lighter set straight after the one before.'),
+                SetType.failure => t('Taken until no more reps were possible.'),
+                SetType.normal => t('Counts towards records, volume and progression.'),
               }, style: const TextStyle(color: Palette.mute, fontSize: 13)),
               const SizedBox(height: 18),
               Row(
                 children: [
-                  const MonoLabel('Effort (RPE)', size: 11),
+                  MonoLabel(t('Effort (RPE)'), size: 11),
                   const Spacer(),
                   if (set.rpe != null) MonoLabel(rpeLabel(set.rpe!), color: Palette.mint),
                 ],
@@ -658,8 +658,8 @@ Future<void> _setOptions(BuildContext context, int exIndex, int setIndex) => sho
                 ],
               ),
               const SizedBox(height: 6),
-              const Text(
-                '10 = nothing left. 8 = two more reps were in the tank.',
+              Text(
+                t('10 = nothing left. 8 = two more reps were in the tank.'),
                 style: TextStyle(color: Palette.mute, fontSize: 13),
               ),
               const SizedBox(height: 12),
@@ -669,7 +669,7 @@ Future<void> _setOptions(BuildContext context, int exIndex, int setIndex) => sho
                   s.removeSet(exIndex, setIndex);
                 },
                 icon: const Icon(Icons.delete_outline, color: Palette.danger),
-                label: const Text('Remove set', style: TextStyle(color: Palette.danger)),
+                label: Text(t('Remove set'), style: TextStyle(color: Palette.danger)),
               ),
             ],
           ),
@@ -686,7 +686,7 @@ Future<int?> _pickRest(BuildContext context, int current) => showModalBottomShee
       children: [
         for (final sec in [0, 30, 45, 60, 90, 120, 150, 180, 240, 300])
           ListTile(
-            title: Text(sec == 0 ? 'Off' : fmtDuration(Duration(seconds: sec))),
+            title: Text(sec == 0 ? t('Off') : fmtDuration(Duration(seconds: sec))),
             trailing: sec == current ? Icon(Icons.check, color: Palette.lime) : null,
             onTap: () => Navigator.pop(c, sec),
           ),
@@ -736,7 +736,7 @@ class _SetRow extends StatelessWidget {
               backgroundColor: Palette.mint,
               duration: const Duration(seconds: 3),
               content: Text(
-                '↑ NEW RECORD · EST. MAX ${fmtEst(fb.e1rm, u).toUpperCase()}',
+                t('↑ NEW RECORD · EST. MAX {0}', [upper(fmtEst(fb.e1rm, u))]),
                 style: mono(12, color: Palette.bg, weight: FontWeight.w800),
               ),
             ),
@@ -748,13 +748,13 @@ class _SetRow extends StatelessWidget {
       key: ObjectKey(set),
       direction: DismissDirection.endToStart,
       background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 16),
+        alignment: AlignmentDirectional.centerEnd,
+        padding: const EdgeInsetsDirectional.only(end: 16),
         child: const Icon(Icons.delete_outline, color: Palette.danger),
       ),
       onDismissed: (_) => context.read<AppState>().removeSet(exIndex, setIndex),
       child: Padding(
-        padding: const EdgeInsets.only(bottom: 6, right: 6),
+        padding: const EdgeInsetsDirectional.only(bottom: 6, end: 6),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
@@ -762,7 +762,7 @@ class _SetRow extends StatelessWidget {
               children: [
                 Semantics(
                   button: true,
-                  label: 'Set options',
+                  label: t('Set options'),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(8),
                     onTap: () => _setOptions(context, exIndex, setIndex),
@@ -841,7 +841,7 @@ class _SetRow extends StatelessWidget {
                       s.changed();
                     },
                     onTap: () async {
-                      final v = await _askNumber(context, 'Reps', '${set.reps}');
+                      final v = await _askNumber(context, t('Reps'), '${set.reps}');
                       if (v != null) {
                         set.reps = v.round();
                         s.changed();
@@ -852,7 +852,7 @@ class _SetRow extends StatelessWidget {
                 const SizedBox(width: 6),
                 Semantics(
                   button: true,
-                  label: set.done ? 'Undo set' : 'Log set',
+                  label: set.done ? t('Undo set') : t('Log set'),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(14),
                     onTap: tick,
@@ -878,7 +878,7 @@ class _SetRow extends StatelessWidget {
             // Plates for barbell warm-ups (Pro), so loading up is one glance.
             if (!set.isWorking && barbell && s.pro && set.weight > 0)
               Padding(
-                padding: const EdgeInsets.only(top: 3, right: 56),
+                padding: const EdgeInsetsDirectional.only(top: 3, end: 56),
                 child: _platesCaption(s, set.weight),
               ),
           ],
@@ -892,7 +892,7 @@ Widget _platesCaption(AppState s, double kg) {
   final u = s.unit;
   final bar = u == Unit.kg ? s.settings.barKg : s.settings.barLb;
   final r = calcPlates(toDisplay(kg, u), bar, u == Unit.kg ? s.settings.platesKg : s.settings.platesLb);
-  final text = r.perSide.isEmpty ? 'EMPTY BAR' : 'PER SIDE · ${r.perSide.map(fmtNum).join(' + ')}';
+  final text = r.perSide.isEmpty ? t('EMPTY BAR') : t('PER SIDE · {0}', [r.perSide.map(fmtNum).join(' + ')]);
   return Text(text, style: mono(9));
 }
 
@@ -906,16 +906,16 @@ class _SetHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget label(String t) => Text(t, textAlign: TextAlign.center, style: mono(10, weight: FontWeight.w700));
     return Padding(
-      padding: const EdgeInsets.only(bottom: 6, right: 6),
+      padding: const EdgeInsetsDirectional.only(bottom: 6, end: 6),
       child: Row(
         children: [
-          SizedBox(width: 30, child: label('SET')),
+          SizedBox(width: 30, child: label(t('SET'))),
           const SizedBox(width: 2),
-          Expanded(flex: 11, child: label(unit == Unit.kg ? 'KG' : 'LB')),
+          Expanded(flex: 11, child: label(unit == Unit.kg ? t('KG') : t('LB'))),
           const SizedBox(width: 6),
-          Expanded(flex: 9, child: label('REPS')),
+          Expanded(flex: 9, child: label(t('REPS'))),
           const SizedBox(width: 6),
-          SizedBox(width: 50, child: label('DONE')),
+          SizedBox(width: 50, child: label(t('DONE'))),
         ],
       ),
     );
@@ -988,10 +988,10 @@ Future<double?> _askNumber(BuildContext context, String title, String initial) a
         onSubmitted: (v) => Navigator.pop(ctx, double.tryParse(v.replaceAll(',', '.'))),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(ctx), child: Text(t('Cancel'))),
         FilledButton(
           onPressed: () => Navigator.pop(ctx, double.tryParse(c.text.replaceAll(',', '.'))),
-          child: const Text('Save'),
+          child: Text(t('Save')),
         ),
       ],
     ),
@@ -1006,7 +1006,7 @@ Future<void> showWeightSheet(BuildContext context, double kg, void Function(doub
     context: context,
     isScrollControlled: true,
     builder: (ctx) => Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, MediaQuery.of(ctx).viewInsets.bottom + 16),
+      padding: EdgeInsetsDirectional.fromSTEB(16, 0, 16, MediaQuery.of(ctx).viewInsets.bottom + 16),
       child: StatefulBuilder(
         builder: (ctx, setSt) {
           final v = double.tryParse(c.text.replaceAll(',', '.')) ?? 0;
@@ -1024,7 +1024,7 @@ Future<void> showWeightSheet(BuildContext context, double kg, void Function(doub
                 autofocus: true,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 style: display(34),
-                decoration: InputDecoration(suffixText: u.name, labelText: 'Weight'),
+                decoration: InputDecoration(suffixText: u.name, labelText: t('Weight')),
                 onChanged: (_) => setSt(() {}),
                 onSubmitted: (_) => save(),
               ),
@@ -1035,10 +1035,10 @@ Future<void> showWeightSheet(BuildContext context, double kg, void Function(doub
                 TextButton.icon(
                   onPressed: () => requirePro(context, ProFeature.plates),
                   icon: const Icon(Icons.lock_outline, size: 16),
-                  label: const Text('See plates per side with Pro'),
+                  label: Text(t('See plates per side with Pro')),
                 ),
               const SizedBox(height: 16),
-              FilledButton(onPressed: save, child: const Text('Save')),
+              FilledButton(onPressed: save, child: Text(t('Save'))),
             ],
           );
         },

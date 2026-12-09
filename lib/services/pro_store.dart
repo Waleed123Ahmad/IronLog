@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import '../l10n/l10n.dart';
 
 /// The one-time "IronLog Pro" purchase ($9.99, non-consumable).
 ///
@@ -39,7 +40,7 @@ class ProStore extends ChangeNotifier {
       available = await _iap.isAvailable();
       if (!available) return;
       _sub = _iap.purchaseStream.listen(_onPurchases, onError: (Object e) {
-        _finish('The store reported an error: $e');
+        _finish(t('The store reported an error: {0}', [e]));
       });
       final r = await _iap.queryProductDetails({productId});
       product = r.productDetails.where((p) => p.id == productId).firstOrNull;
@@ -53,8 +54,8 @@ class ProStore extends ChangeNotifier {
   Future<void> buy() async {
     if (!available || product == null) {
       _finish(supported
-          ? "The store isn't reachable right now. Check your connection and try again."
-          : 'Pro is bought in the iPhone and Android apps.');
+          ? t("The store isn't reachable right now. Check your connection and try again.")
+          : t('Pro is bought in the iPhone and Android apps.'));
       return;
     }
     busy = true;
@@ -63,13 +64,13 @@ class ProStore extends ChangeNotifier {
     try {
       await _iap.buyNonConsumable(purchaseParam: PurchaseParam(productDetails: product!));
     } catch (e) {
-      _finish("Couldn't start the purchase: $e");
+      _finish(t("Couldn't start the purchase: {0}", [e]));
     }
   }
 
   Future<void> restore() async {
     if (!available) {
-      _finish('Restoring works in the iPhone and Android apps.');
+      _finish(t('Restoring works in the iPhone and Android apps.'));
       return;
     }
     busy = true;
@@ -79,10 +80,10 @@ class ProStore extends ChangeNotifier {
       await _iap.restorePurchases();
       // If nothing was bought before, the store sends no event; stop spinning.
       Future.delayed(const Duration(seconds: 6), () {
-        if (busy) _finish('No earlier purchase was found for this account.');
+        if (busy) _finish(t('No earlier purchase was found for this account.'));
       });
     } catch (e) {
-      _finish("Couldn't restore: $e");
+      _finish(t("Couldn't restore: {0}", [e]));
     }
   }
 
@@ -98,7 +99,7 @@ class ProStore extends ChangeNotifier {
           onUnlocked();
           _finish(null);
         case PurchaseStatus.error:
-          _finish(p.error?.message ?? 'The purchase failed.');
+          _finish(p.error?.message ?? t('The purchase failed.'));
         case PurchaseStatus.canceled:
           _finish(null);
       }

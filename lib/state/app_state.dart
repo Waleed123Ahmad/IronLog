@@ -14,6 +14,7 @@ import '../logic/stats.dart';
 import '../logic/units.dart';
 import '../logic/warmups.dart';
 import '../models.dart';
+import '../l10n/l10n.dart';
 
 /// What the app tells the lifter after they tick a set.
 class SetFeedback {
@@ -337,7 +338,7 @@ class AppState extends ChangeNotifier {
     }
     active = Workout(
       id: newId(),
-      name: routine?.name ?? 'Workout',
+      name: routine?.name ?? t('Workout'),
       routineId: routine?.id,
       start: DateTime.now(),
       exercises: exercises,
@@ -552,17 +553,17 @@ class AppState extends ChangeNotifier {
   /// "Next: Bench Press (Barbell), set 2 · 82.5 kg × 8" for the rest alert.
   String _nextSetLabel() {
     final w = active;
-    if (w == null) return 'Time for your next set.';
+    if (w == null) return t('Time for your next set.');
     for (final e in w.exercises) {
       for (var i = 0; i < e.sets.length; i++) {
         final s = e.sets[i];
         if (!s.done) {
-          return 'Next: ${exercise(e.exerciseId).name}, set ${i + 1} · '
-              '${fmtWeight(s.weight, unit)} × ${s.reps}';
+          return t('Next: {0}, set {1} · {2} × {3}',
+              [exercise(e.exerciseId).label, i + 1, fmtWeight(s.weight, unit), s.reps]);
         }
       }
     }
-    return 'All sets done. Finish your workout.';
+    return t('All sets done. Finish your workout.');
   }
 
   void adjustRest(int deltaSec) {
@@ -619,8 +620,12 @@ class AppState extends ChangeNotifier {
       final pr = e.sets.where((s) => s.record).toList();
       if (pr.isEmpty) continue;
       final best = pr.reduce((a, b) => e1rm(a.weight, a.reps) >= e1rm(b.weight, b.reps) ? a : b);
-      records.add('${exercise(e.exerciseId).name}: ${fmtWeight(best.weight, unit)} × ${best.reps}'
-          ' (est. max ${fmtEst(e1rm(best.weight, best.reps), unit)})');
+      records.add(t('{0}: {1} × {2} (est. max {3})', [
+        exercise(e.exerciseId).label,
+        fmtWeight(best.weight, unit),
+        best.reps,
+        fmtEst(e1rm(best.weight, best.reps), unit),
+      ]));
     }
 
     final previous = w.routineId == null ? null : lastWorkoutOfRoutine(w.routineId!);

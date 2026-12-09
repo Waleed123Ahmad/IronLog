@@ -17,6 +17,7 @@ import 'muscle_map_screen.dart';
 import 'plate_calculator_screen.dart';
 import 'programs_screen.dart';
 import 'pro_screen.dart';
+import '../l10n/l10n.dart';
 
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
@@ -34,25 +35,22 @@ class MoreScreen extends StatelessWidget {
       final ok = await showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
-          title: Text('Import from ${result.source}?', style: display(22)),
-          content: Text('${result.workouts.length} workouts and ${result.setCount} sets, from '
-              '${DateFormat.yMMMd().format(result.workouts.first.start)} to '
-              '${DateFormat.yMMMd().format(result.workouts.last.start)}. '
-              'Workouts you already have are skipped.'),
+          title: Text(t('Import from {0}?', [result.source]), style: display(22)),
+          content: Text(t('{0} workouts and {1} sets, from {2} to {3}. Workouts you already have are skipped.', [result.workouts.length, result.setCount, DateFormat.yMMMd().format(result.workouts.first.start), DateFormat.yMMMd().format(result.workouts.last.start)])),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-            FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Import')),
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t('Cancel'))),
+            FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(t('Import'))),
           ],
         ),
       );
       if (ok != true || !context.mounted) return 0;
       final added = s.mergeImported(result);
-      _toast(context, 'Imported $added workouts from ${result.source}.');
+      _toast(context, t('Imported {0} workouts from {1}.', [added, result.source]));
       return added;
     } on ImportException catch (e) {
       _toast(context, e.message);
     } catch (e) {
-      _toast(context, "Couldn't read that file. Export it again from the other app and retry.");
+      _toast(context, t("Couldn't read that file. Export it again from the other app and retry."));
     }
     return 0;
   }
@@ -64,9 +62,9 @@ class MoreScreen extends StatelessWidget {
       final saved = backup
           ? await saveTextFile('ironlog-backup-$stamp.json', s.exportBackup(), 'application/json')
           : await saveTextFile('ironlog-workouts-$stamp.csv', s.exportCsv(), 'text/csv');
-      if (saved && context.mounted) _toast(context, backup ? 'Backup saved.' : 'Workouts exported.');
+      if (saved && context.mounted) _toast(context, backup ? t('Backup saved.') : t('Workouts exported.'));
     } catch (e) {
-      if (context.mounted) _toast(context, "Couldn't save the file: $e");
+      if (context.mounted) _toast(context, t("Couldn't save the file: {0}", [e]));
     }
   }
 
@@ -77,24 +75,23 @@ class MoreScreen extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Restore this backup?', style: display(22)),
-        content: const Text('Everything currently in IronLog is replaced by the backup. '
-            'Export a backup first if you want to keep it.'),
+        title: Text(t('Restore this backup?'), style: display(22)),
+        content: Text(t('Everything currently in IronLog is replaced by the backup. Export a backup first if you want to keep it.')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t('Cancel'))),
           FilledButton(
               style: FilledButton.styleFrom(backgroundColor: Palette.danger),
               onPressed: () => Navigator.pop(c, true),
-              child: const Text('Replace my data')),
+              child: Text(t('Replace my data'))),
         ],
       ),
     );
     if (ok != true || !context.mounted) return;
     try {
       s.restoreBackup(text);
-      _toast(context, 'Backup restored.');
+      _toast(context, t('Backup restored.'));
     } catch (e) {
-      _toast(context, "That file isn't an IronLog backup.");
+      _toast(context, t("That file isn't an IronLog backup."));
     }
   }
 
@@ -111,28 +108,28 @@ class MoreScreen extends StatelessWidget {
         );
 
     return Scaffold(
-      appBar: AppBar(title: Text('More', style: display(26))),
+      appBar: AppBar(title: Text(t('More'), style: display(26))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 32),
         children: [
           _ProCard(pro: s.pro),
-          const _Group('Tools'),
+          _Group(t('Tools')),
           _Box(children: [
-            go(Icons.circle_outlined, 'Plate calculator', 'Which plates go on each side', () async {
+            go(Icons.circle_outlined, t('Plate calculator'), t('Which plates go on each side'), () async {
               if (!await requirePro(context, ProFeature.plates) || !context.mounted) return;
               Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PlateCalculatorScreen()));
             }),
-            go(Icons.trending_up, 'Programs', 'Plans that set your next weights',
+            go(Icons.trending_up, t('Programs'), t('Plans that set your next weights'),
                 () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ProgramsScreen()))),
-            go(Icons.grid_view_rounded, 'Muscle map', 'Sets per muscle group this week', () async {
+            go(Icons.grid_view_rounded, t('Muscle map'), t('Sets per muscle group this week'), () async {
               if (!await requirePro(context, ProFeature.muscles) || !context.mounted) return;
               Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MuscleMapScreen()));
             }),
           ]),
-          const _Group('Settings'),
+          _Group(t('Settings')),
           _Box(children: [
             ListTile(
-              title: const Text('Units', style: TextStyle(fontWeight: FontWeight.w700)),
+              title: Text(t('Units'), style: TextStyle(fontWeight: FontWeight.w700)),
               trailing: SegmentedButton<Unit>(
                 showSelectedIcon: false,
                 segments: const [
@@ -143,14 +140,27 @@ class MoreScreen extends StatelessWidget {
                 onSelectionChanged: (v) => s.updateSettings((x) => x.unit = v.first),
               ),
             ),
+            ListTile(
+              title: Text(t('Language'), style: const TextStyle(fontWeight: FontWeight.w700)),
+              trailing: DropdownButton<String>(
+                value: st.lang,
+                underline: const SizedBox.shrink(),
+                borderRadius: BorderRadius.circular(12),
+                items: [
+                  DropdownMenuItem(value: '', child: Text(t('Phone setting'))),
+                  for (final (code, name) in languages) DropdownMenuItem(value: code, child: Text(name)),
+                ],
+                onChanged: (v) => s.updateSettings((x) => x.lang = v ?? ''),
+              ),
+            ),
             _StepTile(
-              title: 'Weekly goal',
-              value: '${st.weeklyGoal} sessions',
+              title: t('Weekly goal'),
+              value: tn(st.weeklyGoal, '{0} session', '{0} sessions'),
               onMinus: st.weeklyGoal > 1 ? () => s.updateSettings((x) => x.weeklyGoal--) : null,
               onPlus: st.weeklyGoal < 14 ? () => s.updateSettings((x) => x.weeklyGoal++) : null,
             ),
             _StepTile(
-              title: 'Default rest',
+              title: t('Default rest'),
               value: fmtDuration(Duration(seconds: st.defaultRestSec)),
               onMinus: st.defaultRestSec > 15 ? () => s.updateSettings((x) => x.defaultRestSec -= 15) : null,
               onPlus: st.defaultRestSec < 600 ? () => s.updateSettings((x) => x.defaultRestSec += 15) : null,
@@ -158,13 +168,13 @@ class MoreScreen extends StatelessWidget {
             SwitchListTile(
               value: st.keepAwake,
               onChanged: (v) => s.updateSettings((x) => x.keepAwake = v),
-              title: const Text('Keep screen on during workouts', style: TextStyle(fontWeight: FontWeight.w700)),
+              title: Text(t('Keep screen on during workouts'), style: TextStyle(fontWeight: FontWeight.w700)),
             ),
             if (RestAlerts.instance.supported && defaultTargetPlatform == TargetPlatform.android)
               const _ExactAlarmTile(),
             ListTile(
-              title: const Text('Accent colour', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: s.pro ? null : const Text('Pro', style: TextStyle(color: Palette.mute, fontSize: 13)),
+              title: Text(t('Accent colour'), style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: s.pro ? null : Text(t('Pro'), style: TextStyle(color: Palette.mute, fontSize: 13)),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -177,11 +187,11 @@ class MoreScreen extends StatelessWidget {
                       child: Semantics(
                         button: true,
                         selected: st.accent == a.id,
-                        label: '${a.name} accent',
+                        label: t('{0} accent', [a.label]),
                         child: Container(
                           width: 26,
                           height: 26,
-                          margin: const EdgeInsets.only(left: 6),
+                          margin: const EdgeInsetsDirectional.only(start: 6),
                           decoration: BoxDecoration(
                             color: a.main,
                             shape: BoxShape.circle,
@@ -195,38 +205,38 @@ class MoreScreen extends StatelessWidget {
               ),
             ),
           ]),
-          const _Group('Your data'),
+          _Group(t('Your data')),
           _Box(children: [
-            go(Icons.download_outlined, 'Import from Strong or Hevy', 'Bring your history over from a CSV export',
+            go(Icons.download_outlined, t('Import from Strong or Hevy'), t('Bring your history over from a CSV export'),
                 () => importCsv(context)),
-            go(Icons.table_view_outlined, 'Export workouts (CSV)', 'Every set, readable in any spreadsheet',
+            go(Icons.table_view_outlined, t('Export workouts (CSV)'), t('Every set, readable in any spreadsheet'),
                 () => _export(context, backup: false)),
-            go(Icons.save_outlined, 'Back up everything', 'Workouts, routines and settings in one file',
+            go(Icons.save_outlined, t('Back up everything'), t('Workouts, routines and settings in one file'),
                 () => _export(context, backup: true)),
-            go(Icons.restore, 'Restore a backup', 'Replace what is here with a backup file',
+            go(Icons.restore, t('Restore a backup'), t('Replace what is here with a backup file'),
                 () => _restore(context)),
             if (Backups.instance.supported)
-              go(Icons.backup_outlined, 'Automatic backups', s.pro ? 'Daily, plus Drive or iCloud' : 'Pro', () async {
+              go(Icons.backup_outlined, t('Automatic backups'), s.pro ? t('Daily, plus Drive or iCloud') : t('Pro'), () async {
                 if (!await requirePro(context, ProFeature.backups) || !context.mounted) return;
                 Navigator.of(context).push(MaterialPageRoute(builder: (_) => const BackupsScreen()));
               }),
             if (kDemoTools)
-              go(Icons.science_outlined, 'Load demo history', 'Demo builds only: 3 months of sample training',
+              go(Icons.science_outlined, t('Load demo history'), t('Demo builds only: 3 months of sample training'),
                   () {
                 s.loadDemoData();
-                _toast(context, 'Demo history added.');
+                _toast(context, t('Demo history added.'));
               }),
           ]),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 24, 20, 0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('IronLog', style: display(20)),
+                Text(t('IronLog'), style: display(20)),
                 const SizedBox(height: 4),
-                MonoLabel('${s.history.length} workouts · stored on this device only'),
+                MonoLabel(t('{0} workouts · stored on this device only', [s.history.length])),
                 const SizedBox(height: 4),
-                const Text('No account. Works with no signal.', style: TextStyle(color: Palette.mute)),
+                Text(t('No account. Works with no signal.'), style: TextStyle(color: Palette.mute)),
               ],
             ),
           ),
@@ -242,7 +252,7 @@ class _ProCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 12, 0),
         child: Material(
           color: pro ? Palette.card : Palette.limeSoft,
           borderRadius: BorderRadius.circular(24),
@@ -250,16 +260,16 @@ class _ProCard extends StatelessWidget {
           child: InkWell(
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ProScreen())),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
+              padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 14, 16),
               child: Row(
                 children: [
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        MonoLabel(pro ? 'Pro · unlocked' : 'IronLog Pro', color: Palette.lime),
+                        MonoLabel(pro ? t('Pro · unlocked') : t('IronLog Pro'), color: Palette.lime),
                         const SizedBox(height: 4),
-                        Text(pro ? 'Thanks for backing IronLog.' : 'Charts, plates, programs. One payment.',
+                        Text(pro ? t('Thanks for backing IronLog.') : t('Charts, plates, programs. One payment.'),
                             style: display(18)),
                       ],
                     ),
@@ -302,12 +312,12 @@ class _ExactAlarmTileState extends State<_ExactAlarmTile> with WidgetsBindingObs
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
         valueListenable: RestAlerts.instance.exact,
         builder: (context, ok, _) => ListTile(
-          title: const Text('Rest alert on time', style: TextStyle(fontWeight: FontWeight.w700)),
-          subtitle: Text(ok ? 'Allowed: the alert fires to the second' : 'Off: Android may delay it by a minute',
+          title: Text(t('Rest alert on time'), style: TextStyle(fontWeight: FontWeight.w700)),
+          subtitle: Text(ok ? t('Allowed: the alert fires to the second') : t('Off: Android may delay it by a minute'),
               style: const TextStyle(color: Palette.mute, fontSize: 13)),
           trailing: ok
               ? Icon(Icons.check, color: Palette.lime)
-              : TextButton(onPressed: RestAlerts.instance.requestExactAlarms, child: const Text('Allow')),
+              : TextButton(onPressed: RestAlerts.instance.requestExactAlarms, child: Text(t('Allow'))),
         ),
       );
 }
@@ -317,7 +327,7 @@ class _Group extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) =>
-      Padding(padding: const EdgeInsets.fromLTRB(20, 18, 20, 8), child: MonoLabel(text, size: 11));
+      Padding(padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 20, 8), child: MonoLabel(text, size: 11));
 }
 
 class _Box extends StatelessWidget {

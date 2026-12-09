@@ -5,6 +5,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 
 import '../logic/units.dart';
 import '../models.dart';
+import '../l10n/l10n.dart';
 import '../theme.dart';
 
 /// A number with last time's value drawn as a large outlined "ghost" behind it.
@@ -40,7 +41,7 @@ class GhostNumber extends StatelessWidget {
             duration: dur,
             curve: curve,
             scale: same ? 1 : 0.5,
-            alignment: const Alignment(1.9, -1.1),
+            alignment: Alignment(isRtl ? -1.9 : 1.9, -1.1),
             child: FittedBox(child: Text(g, style: ghostStyle(size * 1.75, stroke))),
           ),
         FittedBox(child: Text(value, style: display(size))),
@@ -121,7 +122,7 @@ class SegmentBar extends StatelessWidget {
             Expanded(
               child: Container(
                 height: 3,
-                margin: EdgeInsets.only(right: i == total - 1 ? 0 : 3),
+                margin: EdgeInsetsDirectional.only(end: i == total - 1 ? 0 : 3),
                 color: i < done ? Palette.lime : Palette.line,
               ),
             ),
@@ -137,7 +138,7 @@ class MonoLabel extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => Text(text.toUpperCase(), style: mono(size, color: color));
+  Widget build(BuildContext context) => Text(upper(text), style: mono(size, color: color));
 }
 
 /// One point on a [TickChart].

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'l10n/l10n.dart';
 
 /// IronLog "graphite and lime" design system.
 ///
@@ -29,6 +30,7 @@ class Accent {
   const Accent(this.id, this.name, this.main, this.soft, this.ghost);
   final String id;
   final String name;
+  String get label => t(name);
   final Color main;
   final Color soft;
   final Color ghost;

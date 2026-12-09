@@ -7,6 +7,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/plate_view.dart';
 import '../widgets/signature.dart';
+import '../l10n/l10n.dart';
 
 class PlateCalculatorScreen extends StatefulWidget {
   const PlateCalculatorScreen({super.key});
@@ -35,7 +36,7 @@ class _PlateCalculatorScreenState extends State<PlateCalculatorScreen> {
     final available = u == Unit.kg ? st.platesKg : st.platesLb;
 
     return Scaffold(
-      appBar: AppBar(title: Text('Plate calculator', style: display(24))),
+      appBar: AppBar(title: Text(t('Plate calculator'), style: display(24))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -43,7 +44,7 @@ class _PlateCalculatorScreenState extends State<PlateCalculatorScreen> {
             controller: _c,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             style: display(34),
-            decoration: InputDecoration(labelText: 'Target weight', suffixText: u.name),
+            decoration: InputDecoration(labelText: t('Target weight'), suffixText: u.name),
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 8),
@@ -51,7 +52,7 @@ class _PlateCalculatorScreenState extends State<PlateCalculatorScreen> {
             children: [
               for (final double d in [-weightStep(u), weightStep(u)])
                 Padding(
-                  padding: const EdgeInsets.only(right: 8),
+                  padding: const EdgeInsetsDirectional.only(end: 8),
                   child: OutlinedButton(
                     onPressed: () => setState(() => _c.text = fmtNum((v + d).clamp(0.0, 9999.0))),
                     child: Text(d > 0 ? '+${fmtNum(d)}' : fmtNum(d)),
@@ -62,7 +63,7 @@ class _PlateCalculatorScreenState extends State<PlateCalculatorScreen> {
           const SizedBox(height: 24),
           PlateView(target: v),
           const SizedBox(height: 32),
-          const MonoLabel('Bar weight', size: 11),
+          MonoLabel(t('Bar weight'), size: 11),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -76,7 +77,7 @@ class _PlateCalculatorScreenState extends State<PlateCalculatorScreen> {
             ],
           ),
           const SizedBox(height: 20),
-          const MonoLabel('Plates in your gym', size: 11),
+          MonoLabel(t('Plates in your gym'), size: 11),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,

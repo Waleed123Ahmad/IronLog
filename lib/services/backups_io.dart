@@ -5,6 +5,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'backups.dart';
+import '../l10n/l10n.dart';
 
 const supported = true;
 
@@ -48,6 +49,6 @@ Future<void> share(String json, DateTime at) async {
   await f.writeAsString(json, flush: true);
   await SharePlus.instance.share(ShareParams(
     files: [XFile(f.path, mimeType: 'application/json', name: name)],
-    subject: 'IronLog backup',
+    subject: t('IronLog backup'),
   ));
 }

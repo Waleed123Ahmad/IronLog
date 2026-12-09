@@ -6,6 +6,7 @@ import '../logic/units.dart';
 import '../models.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../l10n/l10n.dart';
 
 /// Draws a barbell loaded for [target] (in the display unit) and lists the
 /// plates per side.
@@ -54,13 +55,12 @@ class PlateView extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           r.perSide.isEmpty
-              ? (target < bar ? 'Less than the bar (${fmtNum(bar)} ${u.name})' : 'Empty bar')
-              : 'Per side: ${r.perSide.map(fmtNum).join(' + ')}',
+              ? (target < bar ? t('Less than the bar ({0} {1})', [fmtNum(bar), u.name]) : t('Empty bar'))
+              : t('Per side: {0}', [r.perSide.map(fmtNum).join(' + ')]),
           style: display(20),
         ),
         Text(
-          'Bar ${fmtNum(bar)} ${u.name}'
-          '${r.exact || target < bar ? '' : ' · closest is ${fmtNum(r.achieved)} ${u.name}'}',
+          'Bar ${fmtNum(bar)} ${u.name}${r.exact || target < bar ? '' : ' · closest is ${fmtNum(r.achieved)} ${u.name}'}',
           style: TextStyle(color: r.exact || target < bar ? Colors.white60 : Colors.orangeAccent),
         ),
       ],

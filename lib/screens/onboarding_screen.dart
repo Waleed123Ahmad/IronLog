@@ -6,6 +6,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/signature.dart';
 import 'more_screen.dart';
+import '../l10n/l10n.dart';
 
 /// First run: three quick choices, then straight to the first workout.
 class OnboardingScreen extends StatefulWidget {
@@ -44,38 +45,38 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Scaffold(
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 28, 20, 28),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 28, 20, 28),
           children: [
-            const MonoLabel('IronLog', color: Palette.mint, size: 11),
+            MonoLabel(t('IronLog'), color: Palette.mint, size: 11),
             const SizedBox(height: 10),
-            Text('Log the lift.', style: display(40)),
-            Text('Skip the rest.', style: display(40, color: Palette.lime)),
+            Text(t('Log the lift.'), style: display(40)),
+            Text(t('Skip the rest.'), style: display(40, color: Palette.lime)),
             const SizedBox(height: 12),
-            const Text(
-              'No account, no feed. Everything stays on this phone and works with no signal.',
+            Text(
+              t('No account, no feed. Everything stays on this phone and works with no signal.'),
               style: TextStyle(color: Palette.mute, fontSize: 16, height: 1.45),
             ),
             const SizedBox(height: 30),
-            const MonoLabel('01 · You lift in', size: 11),
+            MonoLabel(t('01 · You lift in'), size: 11),
             const SizedBox(height: 8),
             SegmentedButton<Unit>(
               showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(value: Unit.kg, label: Text('Kilograms')),
-                ButtonSegment(value: Unit.lb, label: Text('Pounds')),
+              segments: [
+                ButtonSegment(value: Unit.kg, label: Text(t('Kilograms'))),
+                ButtonSegment(value: Unit.lb, label: Text(t('Pounds'))),
               ],
               selected: {st.unit},
               onSelectionChanged: (v) => s.updateSettings((x) => x.unit = v.first),
             ),
             const SizedBox(height: 26),
-            const MonoLabel('02 · Sessions a week', size: 11),
+            MonoLabel(t('02 · Sessions a week'), size: 11),
             const SizedBox(height: 8),
             Row(
               children: [
                 for (var n = 2; n <= 6; n++)
                   Expanded(
                     child: Padding(
-                      padding: EdgeInsets.only(right: n < 6 ? 8 : 0),
+                      padding: EdgeInsetsDirectional.only(end: n < 6 ? 8 : 0),
                       child: _Pick(
                         selected: st.weeklyGoal == n,
                         onTap: () => s.updateSettings((x) => x.weeklyGoal = n),
@@ -86,19 +87,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ],
             ),
             const SizedBox(height: 26),
-            const MonoLabel('03 · Start with', size: 11),
+            MonoLabel(t('03 · Start with'), size: 11),
             const SizedBox(height: 8),
             for (final (v, title, sub) in [
-              (_Start.starter, 'Push, pull, legs', 'Three ready routines you can edit'),
-              (_Start.blank, 'A blank slate', 'Build your own routines'),
-              (_Start.import, 'My Strong or Hevy history', 'Import a CSV export, records and all'),
+              (_Start.starter, t('Push, pull, legs'), t('Three ready routines you can edit')),
+              (_Start.blank, t('A blank slate'), t('Build your own routines')),
+              (_Start.import, t('My Strong or Hevy history'), t('Import a CSV export, records and all')),
             ])
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: _Pick(
                   selected: _start == v,
                   onTap: () => setState(() => _start = v),
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -117,7 +118,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             const SizedBox(height: 22),
             FilledButton(
               onPressed: _finish,
-              child: Text(_start == _Start.import ? 'Choose the CSV file' : "Let's lift"),
+              child: Text(_start == _Start.import ? t('Choose the CSV file') : t("Let's lift")),
             ),
           ],
         ),
@@ -131,7 +132,7 @@ class _Pick extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
   final Widget child;
-  final Alignment alignment;
+  final AlignmentGeometry alignment;
 
   @override
   Widget build(BuildContext context) => Material(

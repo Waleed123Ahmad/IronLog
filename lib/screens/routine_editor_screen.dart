@@ -8,6 +8,7 @@ import '../theme.dart';
 import '../widgets/signature.dart';
 import 'exercise_picker.dart';
 import 'pro_screen.dart';
+import '../l10n/l10n.dart';
 
 /// Create or edit a routine. Edits are made on a copy and saved explicitly.
 class RoutineEditorScreen extends StatefulWidget {
@@ -64,7 +65,7 @@ class _RoutineEditorScreenState extends State<RoutineEditorScreen> {
   void _save() {
     if (_name.text.trim().isEmpty) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Give the routine a name first.')));
+          .showSnackBar(SnackBar(content: Text(t('Give the routine a name first.'))));
       return;
     }
     _r.name = _name.text.trim();
@@ -77,10 +78,10 @@ class _RoutineEditorScreenState extends State<RoutineEditorScreen> {
     final r = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Discard changes?', style: display(22)),
+        title: Text(t('Discard changes?'), style: display(22)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep editing')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Discard')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t('Keep editing'))),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(t('Discard'))),
         ],
       ),
     );
@@ -99,24 +100,24 @@ class _RoutineEditorScreenState extends State<RoutineEditorScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(_exists ? 'Edit routine' : 'New routine', style: display(22)),
+          title: Text(_exists ? t('Edit routine') : t('New routine'), style: display(22)),
           actions: [
             if (_exists)
               IconButton(
-                tooltip: 'Delete routine',
+                tooltip: t('Delete routine'),
                 icon: const Icon(Icons.delete_outline, color: Palette.mute),
                 onPressed: () async {
                   final ok = await showDialog<bool>(
                     context: context,
                     builder: (c) => AlertDialog(
-                      title: Text('Delete ${_r.name}?', style: display(22)),
-                      content: const Text('Your workout history stays. Only the routine is removed.'),
+                      title: Text(t('Delete {0}?', [_r.name]), style: display(22)),
+                      content: Text(t('Your workout history stays. Only the routine is removed.')),
                       actions: [
-                        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+                        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t('Cancel'))),
                         FilledButton(
                             style: FilledButton.styleFrom(backgroundColor: Palette.danger),
                             onPressed: () => Navigator.pop(c, true),
-                            child: const Text('Delete')),
+                            child: Text(t('Delete'))),
                       ],
                     ),
                   );
@@ -127,23 +128,23 @@ class _RoutineEditorScreenState extends State<RoutineEditorScreen> {
                 },
               ),
             Padding(
-              padding: const EdgeInsets.only(right: 12),
+              padding: const EdgeInsetsDirectional.only(end: 12),
               child: FilledButton(
                 style: FilledButton.styleFrom(minimumSize: const Size(72, 40), shape: const StadiumBorder()),
                 onPressed: _save,
-                child: const Text('Save'),
+                child: Text(t('Save')),
               ),
             ),
           ],
         ),
         body: ListView(
-          padding: const EdgeInsets.fromLTRB(12, 4, 12, 32),
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 12, 32),
           children: [
             TextField(
               controller: _name,
               style: display(22),
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(hintText: 'Push day'),
+              decoration: InputDecoration(hintText: t('Push day')),
               onChanged: (_) => _dirty = true,
             ),
             const SizedBox(height: 10),
@@ -155,14 +156,14 @@ class _RoutineEditorScreenState extends State<RoutineEditorScreen> {
                   if (v && !await requirePro(context, ProFeature.programs)) return;
                   _edit(() => _r.autoProgress = v);
                 },
-                title: const Text('Auto-progress weights', style: TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: const Text(
-                    'Hit every set and rep and the weight goes up next time. Miss three times and it drops 10%.',
+                title: Text(t('Auto-progress weights'), style: TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(
+                    t('Hit every set and rep and the weight goes up next time. Miss three times and it drops 10%.'),
                     style: TextStyle(color: Palette.mute, fontSize: 13)),
               ),
             ),
             const SizedBox(height: 16),
-            const MonoLabel('Exercises', size: 11),
+            MonoLabel(t('Exercises'), size: 11),
             const SizedBox(height: 6),
             ReorderableListView(
               shrinkWrap: true,
@@ -205,7 +206,7 @@ class _RoutineEditorScreenState extends State<RoutineEditorScreen> {
                     )));
               },
               icon: const Icon(Icons.add),
-              label: const Text('Add exercise'),
+              label: Text(t('Add exercise')),
             ),
           ],
         ),
@@ -242,7 +243,7 @@ class _ExerciseRow extends StatelessWidget {
     final s = context.read<AppState>();
     return Container(
       margin: EdgeInsets.only(bottom: linkedNext ? 3 : 8),
-      padding: const EdgeInsets.fromLTRB(4, 8, 4, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 10),
       decoration: BoxDecoration(
         color: Palette.card,
         borderRadius: BorderRadius.circular(20),
@@ -259,16 +260,16 @@ class _ExerciseRow extends StatelessWidget {
                   child: Icon(Icons.drag_indicator, color: Palette.ghost, size: 20),
                 ),
               ),
-              Expanded(child: Text(s.exercise(re.exerciseId).name, style: display(17))),
+              Expanded(child: Text(s.exercise(re.exerciseId).label, style: display(17))),
               if (onLink != null)
                 IconButton(
-                  tooltip: linkedNext ? 'Split superset' : 'Superset with next',
+                  tooltip: linkedNext ? t('Split superset') : t('Superset with next'),
                   onPressed: onLink,
                   icon: Icon(linkedNext ? Icons.link : Icons.add_link,
                       size: 18, color: linkedNext ? Palette.lime : Palette.ghost),
                 ),
               IconButton(
-                tooltip: 'Remove',
+                tooltip: t('Remove'),
                 onPressed: onRemove,
                 icon: const Icon(Icons.close, size: 18, color: Palette.mute),
               ),
@@ -281,27 +282,27 @@ class _ExerciseRow extends StatelessWidget {
               runSpacing: 8,
               children: [
                 _Mini(
-                  label: 'Sets',
+                  label: t('Sets'),
                   value: '${re.sets}',
                   onMinus: re.sets > 1 ? () => {re.sets--, onChanged()} : null,
                   onPlus: () => {re.sets++, onChanged()},
                 ),
                 _Mini(
-                  label: 'Reps',
+                  label: t('Reps'),
                   value: '${re.reps}',
                   onMinus: re.reps > 1 ? () => {re.reps--, onChanged()} : null,
                   onPlus: () => {re.reps++, onChanged()},
                 ),
                 _Mini(
-                  label: 'Rest',
+                  label: t('Rest'),
                   value: fmtDuration(Duration(seconds: re.restSec)),
                   onMinus: re.restSec >= 15 ? () => {re.restSec -= 15, onChanged()} : null,
                   onPlus: () => {re.restSec += 15, onChanged()},
                 ),
                 if (auto) ...[
                   _Mini(
-                    label: 'Start ${unit.name}',
-                    value: re.workingWeight == null ? 'auto' : fmtWeight(re.workingWeight!, unit, withUnit: false),
+                    label: t('Start {0}', [unit.name]),
+                    value: re.workingWeight == null ? t('auto') : fmtWeight(re.workingWeight!, unit, withUnit: false),
                     onMinus: () {
                       final v = toDisplay(re.workingWeight ?? 0, unit) - weightStep(unit);
                       re.workingWeight = v <= 0 ? null : fromDisplay(v, unit);
@@ -314,7 +315,7 @@ class _ExerciseRow extends StatelessWidget {
                     },
                   ),
                   _Mini(
-                    label: '+ per win',
+                    label: t('+ per win'),
                     value: fmtWeight(re.increment, unit, withUnit: false),
                     onMinus: re.increment > 0
                         ? () {
@@ -356,7 +357,7 @@ class _Mini extends StatelessWidget {
           ),
         );
     return Container(
-      padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
+      padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 4, 6),
       decoration: BoxDecoration(color: Palette.field, borderRadius: BorderRadius.circular(14)),
       child: Row(
         mainAxisSize: MainAxisSize.min,

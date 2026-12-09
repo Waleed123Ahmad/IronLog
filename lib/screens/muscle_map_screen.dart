@@ -5,6 +5,7 @@ import '../data/exercise_library.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/signature.dart';
+import '../l10n/l10n.dart';
 
 /// Pro: hard sets per muscle group, as ruler ticks, so nothing gets skipped.
 class MuscleMapScreen extends StatefulWidget {
@@ -33,15 +34,15 @@ class _MuscleMapScreenState extends State<MuscleMapScreen> {
     final hit = muscles.where((m) => (sets[m] ?? 0) >= _low).length;
 
     return Scaffold(
-      appBar: AppBar(title: Text('Muscle map', style: display(24))),
+      appBar: AppBar(title: Text(t('Muscle map'), style: display(24))),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(12, 0, 12, 28),
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 28),
         children: [
           SegmentedButton<bool>(
             showSelectedIcon: false,
-            segments: const [
-              ButtonSegment(value: false, label: Text('This week')),
-              ButtonSegment(value: true, label: Text('4-week average')),
+            segments: [
+              ButtonSegment(value: false, label: Text(t('This week'))),
+              ButtonSegment(value: true, label: Text(t('4-week average'))),
             ],
             selected: {_fourWeeks},
             onSelectionChanged: (v) => setState(() => _fourWeeks = v.first),
@@ -51,9 +52,9 @@ class _MuscleMapScreenState extends State<MuscleMapScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Text.rich(
               TextSpan(children: [
-                TextSpan(text: '$hit of ${muscles.length}', style: display(26)),
+                TextSpan(text: t('{0} of {1}', [hit, muscles.length]), style: display(26)),
                 TextSpan(
-                    text: ' muscle groups got $_low+ sets',
+                    text: t(' muscle groups got {0}+ sets', [_low]),
                     style: const TextStyle(color: Palette.mute, fontSize: 15)),
               ]),
             ),
@@ -71,15 +72,14 @@ class _MuscleMapScreenState extends State<MuscleMapScreen> {
           const SizedBox(height: 14),
           Row(
             children: [
-              _legend(Palette.mute, 'Under $_low'),
+              _legend(Palette.mute, t('Under {0}', [_low])),
               _legend(Palette.lime, '$_low–$_high'),
-              _legend(Palette.mint, 'Over $_high'),
+              _legend(Palette.mint, t('Over {0}', [_high])),
             ],
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Ten to twenty hard sets per muscle a week is a common target for building muscle. '
-            'Counts only finished sets.',
+          Text(
+            t('Ten to twenty hard sets per muscle a week is a common target for building muscle. Counts only finished sets.'),
             style: TextStyle(color: Palette.mute, fontSize: 12, height: 1.4),
           ),
         ],
@@ -88,7 +88,7 @@ class _MuscleMapScreenState extends State<MuscleMapScreen> {
   }
 
   Widget _legend(Color c, String t) => Padding(
-        padding: const EdgeInsets.only(right: 14),
+        padding: const EdgeInsetsDirectional.only(end: 14),
         child: Row(children: [
           Container(width: 4, height: 12, color: c),
           const SizedBox(width: 6),
@@ -110,12 +110,12 @@ class _MuscleTile extends StatelessWidget {
             ? Palette.lime
             : Palette.mute;
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 14, 12),
       decoration: BoxDecoration(color: Palette.card, borderRadius: BorderRadius.circular(20)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(name, style: const TextStyle(fontWeight: FontWeight.w700)),
+          Text(t(name), style: const TextStyle(fontWeight: FontWeight.w700)),
           const Spacer(),
           Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -123,7 +123,7 @@ class _MuscleTile extends StatelessWidget {
             children: [
               Text('$sets', style: display(28, color: sets == 0 ? Palette.mute : Palette.ink)),
               const SizedBox(width: 4),
-              const MonoLabel('sets'),
+              MonoLabel(t('sets')),
             ],
           ),
           const SizedBox(height: 8),

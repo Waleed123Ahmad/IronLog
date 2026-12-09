@@ -6,6 +6,7 @@ import '../services/backups.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/signature.dart';
+import '../l10n/l10n.dart';
 
 /// Pro: the daily backups IronLog keeps on the device, and a way to send one
 /// to Google Drive, iCloud Drive or anywhere else through the share sheet.
@@ -34,15 +35,14 @@ class _BackupsScreenState extends State<BackupsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Restore this backup?', style: display(22)),
-        content: Text('Everything in IronLog is replaced with the backup from '
-            '${DateFormat.yMMMd().add_jm().format(b.time)}. What is here now is backed up first.'),
+        title: Text(t('Restore this backup?'), style: display(22)),
+        content: Text(t('Everything in IronLog is replaced with the backup from {0}. What is here now is backed up first.', [DateFormat.yMMMd().add_jm().format(b.time)])),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t('Cancel'))),
           FilledButton(
               style: FilledButton.styleFrom(backgroundColor: Palette.danger),
               onPressed: () => Navigator.pop(c, true),
-              child: const Text('Replace my data')),
+              child: Text(t('Replace my data'))),
         ],
       ),
     );
@@ -52,10 +52,10 @@ class _BackupsScreenState extends State<BackupsScreen> {
       final text = await Backups.instance.read(b);
       await Backups.instance.maybeBackup(s.exportBackup(), force: true);
       s.restoreBackup(text);
-      _toast('Backup restored.');
+      _toast(t('Backup restored.'));
       _reload();
     } catch (_) {
-      _toast("That backup couldn't be read.");
+      _toast(t("That backup couldn't be read."));
     }
   }
 
@@ -63,16 +63,14 @@ class _BackupsScreenState extends State<BackupsScreen> {
   Widget build(BuildContext context) {
     final s = context.read<AppState>();
     return Scaffold(
-      appBar: AppBar(title: Text('Backups', style: display(24))),
+      appBar: AppBar(title: Text(t('Backups'), style: display(24))),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(12, 0, 12, 32),
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 32),
         children: [
-          const Padding(
-            padding: EdgeInsets.fromLTRB(6, 0, 6, 14),
+          Padding(
+            padding: EdgeInsetsDirectional.fromSTEB(6, 0, 6, 14),
             child: Text(
-              'IronLog keeps a backup of everything once a day, and the last ${Backups.keep}. '
-              'They live on this phone, so also save one to Google Drive or iCloud now and then: '
-              'that copy survives losing the phone.',
+              t('IronLog keeps a backup of everything once a day, and the last {0}. They live on this phone, so also save one to Google Drive or iCloud now and then: that copy survives losing the phone.', [Backups.keep]),
               style: TextStyle(color: Palette.mute, height: 1.45),
             ),
           ),
@@ -81,23 +79,23 @@ class _BackupsScreenState extends State<BackupsScreen> {
               try {
                 await Backups.instance.share(s.exportBackup());
               } catch (e) {
-                _toast("Couldn't open the share sheet.");
+                _toast(t("Couldn't open the share sheet."));
               }
             },
             icon: const Icon(Icons.ios_share),
-            label: const Text('Save a copy to Drive or iCloud'),
+            label: Text(t('Save a copy to Drive or iCloud')),
           ),
           const SizedBox(height: 8),
           OutlinedButton(
             onPressed: () async {
               await Backups.instance.maybeBackup(s.exportBackup(), force: true);
               _reload();
-              _toast('Backed up.');
+              _toast(t('Backed up.'));
             },
-            child: const Text('Back up now'),
+            child: Text(t('Back up now')),
           ),
           const SizedBox(height: 20),
-          const MonoLabel('On this phone', size: 11),
+          MonoLabel(t('On this phone'), size: 11),
           const SizedBox(height: 8),
           FutureBuilder<List<BackupInfo>>(
             future: _list,
@@ -107,9 +105,9 @@ class _BackupsScreenState extends State<BackupsScreen> {
                 return const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()));
               }
               if (items.isEmpty) {
-                return const Padding(
+                return Padding(
                   padding: EdgeInsets.all(12),
-                  child: Text('No backups yet. Tap Back up now, or IronLog makes one the next time you open it.', style: TextStyle(color: Palette.mute)),
+                  child: Text(t('No backups yet. Tap Back up now, or IronLog makes one the next time you open it.'), style: TextStyle(color: Palette.mute)),
                 );
               }
               return Container(
@@ -124,7 +122,7 @@ class _BackupsScreenState extends State<BackupsScreen> {
                           title: Text(DateFormat.yMMMEd().format(b.time),
                               style: const TextStyle(fontWeight: FontWeight.w700)),
                           subtitle: MonoLabel('${DateFormat.jm().format(b.time)} · ${(b.bytes / 1024).ceil()} KB'),
-                          trailing: TextButton(onPressed: () => _restore(b), child: const Text('Restore')),
+                          trailing: TextButton(onPressed: () => _restore(b), child: Text(t('Restore'))),
                         ),
                     ],
                   ),
