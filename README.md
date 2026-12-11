@@ -2,6 +2,8 @@
 
 A fast, offline strength-training log built with Flutter. It remembers every set, shows last time's numbers behind today's, and runs a rest timer that reaches your lock screen. No account and no server: data stays on the phone.
 
+**Publishing to the stores? Start with [FOR_ABDULLAH.md](FOR_ABDULLAH.md).**
+
 - **Free:** logging, last-time "ghost" numbers, supersets, set types, RPE, warm-up calculator, notes, rest timer (live lock-screen countdown on Android), history, records, CSV import from Strong/Hevy and CSV export.
 - **Pro ($9.99 one-time, product `ironlog_pro`):** full progress history, plate calculator, auto-progressing programs, muscle map, automatic backups, accent themes.
 
